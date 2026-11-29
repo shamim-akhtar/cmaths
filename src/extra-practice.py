@@ -1,4 +1,4 @@
-# Builds the "More practice" station (station 11) for Weeks 1, 2, 3 and 5.
+# Builds the "More practice" station (station 11) for Weeks 1, 2, 3, 5 and 7.
 #
 # Every answer on the page is computed here from the numbers in the question,
 # so the questions, the answers and the working cannot disagree.
@@ -6,7 +6,7 @@
 # Run from the directory that holds the source files:
 #     python3 extra-practice.py
 # It rewrites the block between <!-- XP:BEGIN --> and <!-- XP:END --> in
-# w1-body.html, matrix-lab.html, w3-body.html and w5-body.html, and the block
+# w1-body.html, matrix-lab.html, w3-body.html, w5-body.html and w7-body.html, and the block
 # between /* XP:BEGIN */ and /* XP:END */ in matrix-lab.html (the Week 2 copy
 # of xp-app.js). Then run the assemble and build scripts as usual.
 import html, math, re
@@ -136,6 +136,10 @@ def vec(vals, lead='', tol=0.011):
 
 def grid(M, lead='', tol=0.011):
     return {'kind': 'grid', 'M': [list(r) for r in M], 'tol': tol, 'lead': lead}
+
+def terms(ts, lead=''):
+    """a sum of terms: (number in front, power). The student types every number in front, and every power except 0 and 1."""
+    return {'kind': 'terms', 'ts': [(Fr(c), Fr(p)) for c, p in ts], 'lead': lead, 'tol': 0.0006}
 
 def choice(opts, right):
     return {'kind': 'choice', 'opts': opts, 'right': right}
@@ -587,6 +591,122 @@ def week5():
         + P('The player made %d swords, %d shields and %d staffs.' % tuple(X))))
     return qs
 
+# ================================================================ WEEK 7
+def mono(c, p):
+    c, p = Fr(c), Fr(p)
+    if c == 0:
+        return '0'
+    if p == 0:
+        return n(c)
+    coef = '' if c == 1 else ('-' if c == -1 else n(c))
+    return coef + ('x' if p == 1 else 'x^{%s}' % n(p))
+
+def poly(ts):
+    out = ''
+    for c, p in ts:
+        t = mono(c, p)
+        if t == '0':
+            continue
+        out = t if not out else out + (' - ' + t[1:] if t[0] == '-' else ' + ' + t)
+    return out or '0'
+
+def dts(ts):
+    return [(Fr(c) * Fr(p), Fr(p) - 1) for c, p in ts]
+
+def live(ts):
+    return [(c, p) for c, p in ts if c != 0]
+
+def dwork(ts, lhs, rewrite=None, tidy=None):
+    out = ''
+    if rewrite:
+        out += P('Rewrite as a power of ' + I('x') + ' first.') + D(rewrite + ' = ' + poly(ts))
+    for c, p in ts:
+        c, p = Fr(c), Fr(p)
+        dc, dp = c * p, p - 1
+        if p == 0:
+            out += P(I(mono(c, p)) + ' is a constant, so it gives 0.')
+        elif p == 1:
+            out += P(I(mono(c, p)) + ' gives ' + I(mono(dc, dp)) + '.')
+        else:
+            how = ('' if c == 1 else n(c) + r' \times ') + b(p) + 'x^{%s - 1}' % n(p)
+            out += P(I(mono(c, p)) + ' gives ' + I(how + ' = ' + mono(dc, dp)) + '.')
+    out += D(lhs + ' = ' + poly(dts(ts)) + ((' = ' + tidy) if tidy else ''))
+    return out
+
+def week7():
+    qs = []
+    dydx, fdx = r'\dfrac{dy}{dx}', "f'(x)"
+    # 1
+    A, B = (2, 3), (6, 11)
+    m = Fr(B[1] - A[1], B[0] - A[0])
+    qs.append(Q(1, 'Find the gradient of the straight line through ' + I(pt('A', A)) + ' and ' + I(pt('B', B)) + '.',
+        nums([m], labels=[I('m =')]), 'Divide the change in ' + I('y') + ' by the change in ' + I('x') + '.',
+        D(r'm = \frac{\Delta y}{\Delta x} = \frac{%d - %d}{%d - %d} = \frac{%d}{%d} = %s' % (B[1], A[1], B[0], A[0], B[1] - A[1], B[0] - A[0], n(m)))))
+    # 2
+    ts = [(1, 9)]
+    qs.append(Q(1, 'Differentiate ' + I('y = ' + poly(ts)) + '.', terms(dts(ts), lead=I(dydx + ' =')),
+        'Bring the power down to the front. Then take 1 from the power.', dwork(ts, dydx)))
+    # 3
+    qs.append(Q(1, 'Differentiate ' + I('y = -7') + '.', nums([0], labels=[I(dydx + ' =')]),
+        'What is the gradient of a flat line?', P(I('-7') + ' is a constant. Its graph is a flat line, so the gradient is 0.') + D(dydx + ' = 0')))
+    # 4
+    ts = [(5, 1)]
+    qs.append(Q(1, 'Differentiate ' + I('y = 5x') + '.', nums([5], labels=[I(dydx + ' =')]),
+        I('5x') + ' is ' + I('5x^1') + '. Its graph is a straight line.', dwork(ts, dydx) + P('The graph of ' + I('y = 5x') + ' is a straight line with gradient 5.')))
+    # 5
+    qs.append(Q(1, 'Write ' + I(r'\dfrac{1}{x^6}') + ' as a power of ' + I('x') + '. What is the power?', nums([-6], labels=['Power =']),
+        'A power on the bottom of a fraction becomes a negative power on the top.', D(r'\dfrac{1}{x^6} = x^{-6}')))
+    # 6
+    ts = [(3, 5)]
+    qs.append(Q(2, 'Differentiate ' + I('y = ' + poly(ts)) + '.', terms(dts(ts), lead=I(dydx + ' =')),
+        'Keep the 3. Multiply it by the power, then take 1 from the power.', dwork(ts, dydx)))
+    # 7
+    ts = [(1, 4), (-6, 2), (3, 0)]
+    qs.append(Q(2, 'Differentiate ' + I('f(x) = ' + poly(ts)) + '.', terms(live(dts(ts)), lead=I(fdx + ' =')),
+        'Differentiate one term at a time. Type a minus sign for a negative number.', dwork(ts, fdx)))
+    # 8
+    ts = [(2, 3), (4, 2), (-9, 1), (1, 0)]
+    qs.append(Q(2, 'Differentiate ' + I('y = ' + poly(ts)) + '.', terms(live(dts(ts)), lead=I(dydx + ' =')),
+        'Differentiate one term at a time. The constant gives 0.', dwork(ts, dydx)))
+    # 9
+    ts = [(1, -4)]
+    qs.append(Q(2, 'Differentiate ' + I(r'y = \dfrac{1}{x^4}') + '. Rewrite it as a power first.', terms(dts(ts), lead=I(dydx + ' =')),
+        I(r'\dfrac{1}{x^4} = x^{-4}') + '. Bring ' + I('-4') + ' down, then take 1 from the power.', dwork(ts, dydx, rewrite=r'\dfrac{1}{x^4}', tidy=r'-\dfrac{4}{x^5}')))
+    # 10
+    ts = [(1, Fr(1, 2))]
+    qs.append(Q(2, 'Differentiate ' + I(r'y = \sqrt{x}') + '. Type the fractions as 1/2 and so on.', terms(dts(ts), lead=I(dydx + ' =')),
+        'A square root is the power ' + I(r'\frac{1}{2}') + '. Then ' + I(r'\frac{1}{2} - 1 = -\frac{1}{2}') + '.', dwork(ts, dydx, rewrite=r'\sqrt{x}', tidy=r'\dfrac{1}{2\sqrt{x}}')))
+    # 11
+    ts = [(1, 3), (-2, 1)]
+    d = dts(ts); x0 = 2
+    g = sum(c * Fr(x0) ** int(p) for c, p in d)
+    qs.append(Q(2, 'Find the gradient of the curve ' + I('y = ' + poly(ts)) + ' at the point where ' + I('x = %d' % x0) + '.', nums([g], labels=['Gradient =']),
+        'Differentiate first. Then put ' + I('x = %d' % x0) + ' into ' + I(dydx) + '.',
+        dwork(ts, dydx) + D(r'\text{At } x = %d:\quad %s = 3(%d)^2 - 2 = %s' % (x0, dydx, x0, n(g)))))
+    assert g == 3 * x0 ** 2 - 2
+    # 12
+    ts = [(7, -2)]
+    qs.append(Q(3, 'Differentiate ' + I(r'y = \dfrac{7}{x^2}') + '.', terms(dts(ts), lead=I(dydx + ' =')),
+        'Write it as ' + I('7x^{-2}') + ' first. The 7 stays in front.', dwork(ts, dydx, rewrite=r'\dfrac{7}{x^2}', tidy=r'-\dfrac{14}{x^3}')))
+    # 13
+    ts = [(9, Fr(1, 3))]
+    qs.append(Q(3, 'Differentiate ' + I(r'y = 9\sqrt[3]{x}') + '. Type the power as a fraction.', terms(dts(ts), lead=I(dydx + ' =')),
+        'A cube root is the power ' + I(r'\frac{1}{3}') + '. Multiply 9 by ' + I(r'\frac{1}{3}') + ', then take 1 from the power.', dwork(ts, dydx, rewrite=r'9\sqrt[3]{x}', tidy=r'\dfrac{3}{x^{\frac{2}{3}}}')))
+    # 14
+    ts = [(4, 3), (-3, -1)]
+    qs.append(Q(3, 'Differentiate ' + I(r'f(x) = 4x^3 - \dfrac{3}{x}') + '.', terms(dts(ts), lead=I(fdx + ' =')),
+        'Write ' + I(r'\dfrac{3}{x}') + ' as ' + I('3x^{-1}') + '. Take care with the two minus signs in the second term.', dwork(ts, fdx, rewrite=r'4x^3 - \dfrac{3}{x}', tidy=r'12x^2 + \dfrac{3}{x^2}')))
+    # 15
+    ts = [(3, 2), (2, 1)]
+    d = dts(ts); t0 = 4
+    v = sum(c * Fr(t0) ** int(p) for c, p in d)
+    assert v == 6 * t0 + 2
+    qs.append(Q(3, 'A character in a game moves ' + I('s = 3t^2 + 2t') + ' metres in ' + I('t') + ' seconds. Its speed is ' + I(r'\dfrac{ds}{dt}') + '. Find the speed at ' + I('t = %d' % t0) + ' seconds.', nums([v], labels=['Speed (m/s) =']),
+        'Differentiate ' + I('s') + ' with respect to ' + I('t') + ', as you would with ' + I('x') + '. Then put ' + I('t = %d' % t0) + ' into the answer.',
+        P(I('3t^2') + ' gives ' + I(r'3 \times 2t = 6t') + ', and ' + I('2t') + ' gives 2.') + D(r'\dfrac{ds}{dt} = 6t + 2')
+        + D(r'\text{At } t = %d:\quad \dfrac{ds}{dt} = 6(%d) + 2 = %s' % (t0, t0, n(v))) + P('The speed is %s metres per second.' % n(v))))
+    return qs
+
 # ---------------------------------------------------------------- markup
 def fmt(v):
     v = Fr(v).limit_denominator(10 ** 9) if not isinstance(v, float) else v
@@ -612,6 +732,17 @@ def part_html(p, qn, k):
     if p['kind'] == 'grid':
         rows = ''.join('<tr>' + ''.join('<td>%s</td>' % inp(v, p['tol'], '%s, row %d column %d' % (lab, i + 1, j + 1)) for j, v in enumerate(r)) + '</tr>' for i, r in enumerate(p['M']))
         return '<div class="xpart">%s<span class="mx xmx"><span class="br l"></span><table>%s</table><span class="br r"></span></span></div>' % (lead, rows)
+    if p['kind'] == 'terms':
+        out = ''
+        for i, (c, pw) in enumerate(p['ts']):
+            if i:
+                out += '<span class="xv">\\(+\\)</span>'
+            out += inp(c, p['tol'], '%s, number in front of term %d' % (lab, i + 1))
+            if pw != 0:
+                out += '<span class="xv">\\(x\\)</span>'
+            if pw not in (0, 1):
+                out += '<span class="pw">%s</span>' % inp(pw, p['tol'], '%s, power of term %d' % (lab, i + 1))
+        return '<div class="xpart">%s%s</div>' % (lead, out)
     if p['kind'] == 'choice':
         btns = ''.join('<button class="btn xopt" type="button" aria-pressed="false"%s>%s</button>' % (' data-right="1"' if i == p['right'] else '', o) for i, o in enumerate(p['opts']))
         return '<div class="xpart xchoice">%s</div>' % btns
@@ -658,7 +789,7 @@ def patch(path, begin, end, new):
     print(path, 'updated' if s2 != s else 'unchanged')
 
 if __name__ == '__main__':
-    for path, fn, wk in (('w1-body.html', week1, 1), ('matrix-lab.html', week2, 2), ('w3-body.html', week3, 3), ('w5-body.html', week5, 5)):
+    for path, fn, wk in (('w1-body.html', week1, 1), ('matrix-lab.html', week2, 2), ('w3-body.html', week3, 3), ('w5-body.html', week5, 5), ('w7-body.html', week7, 7)):
         patch(path, '<!-- XP:BEGIN', '<!-- XP:END -->', section(wk, fn()))
     js = open('xp-app.js', encoding='utf8').read().rstrip('\n')
     patch('matrix-lab.html', '/* XP:BEGIN', '/* XP:END */',

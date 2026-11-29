@@ -5,7 +5,7 @@ conventions the next week must follow.
 
 ## What exists
 
-Five interactive labs for **CMA1C03 Computing Mathematics** at Temasek Polytechnic,
+Six interactive labs for **CMA1C03 Computing Mathematics** at Temasek Polytechnic,
 School of Informatics & IT.
 
 | Week | Tutorial | Topic | URL |
@@ -15,6 +15,7 @@ School of Informatics & IT.
 | 3 | Tutorial 03 | Determinants and Inverses | https://shamim-akhtar.github.io/cmaths/week03/ |
 | 5 | Tutorial 04 | Linear Equations | https://shamim-akhtar.github.io/cmaths/week05/ |
 | 6 | Tutorial 05 | Limits | https://shamim-akhtar.github.io/cmaths/week06/ |
+| 7 | Tutorial 06 | Introduction to Derivatives | https://shamim-akhtar.github.io/cmaths/week07/ |
 
 Week 4 has no lab. The week switcher shows it as a greyed "No lab" label, not a link, so
 there is no broken link. Do not put a lab in `week04` unless one is made for that week.
@@ -162,8 +163,9 @@ after the determinant with a choice question. Every answer is computed, none is 
 **More practice (station 11)** (`extra-practice.py`, `xp-app.js`). Weeks 1, 2, 3 and 5 end with a
 station called "More practice", after the exit quiz. It has 15 questions at three levels (5 at Level 1,
 6 at Level 2 and 4 at Level 3), added because students asked for more practice questions. Its time
-label is "Own time", so the 0 to 120 minute timings of the lesson are unchanged. The questions for all
-four weeks are in `extra-practice.py`, which computes every answer and writes the working. Running it
+label is "Own time", so the 0 to 120 minute timings of the lesson are unchanged. Week 7 has the station
+as well. The questions for all
+these weeks are in `extra-practice.py`, which computes every answer and writes the working. Running it
 rewrites the block between `<!-- XP:BEGIN` and `<!-- XP:END -->` in `w1-body.html`, `matrix-lab.html`,
 `w3-body.html` and `w5-body.html`. Do not edit that block by hand. `xp-app.js` marks the answers. It
 accepts whole numbers, decimals and fractions such as `-3/10`, opens the hint after the first wrong
@@ -174,6 +176,19 @@ the style block in `matrix-lab.html`. To add the station to another week, write 
 `#sx` link to the station list, and add `xp-app.js` in the assemble script. Test with
 `node test-extra-practice.js <built file>`. The Week 6 page has no such station yet. Its next build
 will pick up the unused styles, which is harmless.
+
+**Week 7 (Derivatives) parts** (`w7-app-1.js` to `w7-app-4.js`). `w7-app-1.js` is the same set of
+helpers as Weeks 5 and 6. `w7-app-2.js` adds `mono` and `polyTex`, which write a term or a sum of terms
+\(cx^n\) in TeX from exact fractions, and `dterm`, which differentiates one term. It also holds the
+draggable two-point line for station 02 (drag or type, snapping to whole numbers), the secant that moves
+towards the tangent, and the term-by-term builder with its graph. `w7-app-3.js` is the Week 6 problem
+engine with two builders: `oneTerm` makes the steps for a single term such as \(\frac{5}{x^4}\), with a
+rewrite step and a tidy step, and `manyTerms` makes the steps for a polynomial. Every answer is computed
+from the numbers in the question. Three things differ from Week 6. Input boxes in a task template are
+written `[[0]]`, `[[1]]`, because `{0}` clashes with TeX such as `\\dfrac{1}{x^2}`. A step with no task no
+longer counts as "working shown". The shared code already has a variable called `single`, so do not use
+that name for a function. The tutorial slide for T06 Q1 differs from the tutorial paper. The lab follows
+the paper.
 
 **MathJax extensions.** Only the extensions inside the tex-svg build work offline.
 `\color`, `\cancel`, `\bbox` and `\enclose` load from the internet and fail, showing
@@ -274,8 +289,8 @@ interpolates the angle.
 ## Testing before committing
 
 I check every build in a headless browser before it goes to the repository. For
-Weeks 3, 5 and 6 the whole list below is automated in `src/test-week03.js`,
-`src/test-week05.js` and `src/test-week06.js`, which also answer
+Weeks 3, 5, 6 and 7 the whole list below is automated in `src/test-week03.js`,
+`src/test-week05.js`, `src/test-week06.js` and `src/test-week07.js`, which also answer
 every walkthrough stage with its own independent calculation:
 
 - Load the built file with the network blocked, to prove it works offline.

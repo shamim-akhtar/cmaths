@@ -1,6 +1,6 @@
 # Source files
 
-The files in `week01/index.html`, `week02/index.html`, `week03/index.html`, `week05/index.html` and `week06/index.html` are
+The files in `week01/index.html`, `week02/index.html`, `week03/index.html`, `week05/index.html`, `week06/index.html` and `week07/index.html` are
 **built** files. Each is about 2.2 to 2.5 MB because the MathJax library is embedded inside it. Do not edit those
 directly. Edit the sources here and rebuild.
 
@@ -28,6 +28,11 @@ directly. Edit the sources here and rebuild.
 | `build-week06.py` | Turns `limits-lab.html` into the Week 6 offline file. |
 | `test-week06.js` | Headless check for the Week 6 Limits page. |
 | `overflow-week06.js` | The overflow check for Week 6. |
+| `w7-body.html` | Week 7 (Derivatives) markup only. |
+| `w7-app-1.js` to `w7-app-4.js` | Week 7 JavaScript in four parts: helpers and the graph plotter; stations 01 to 06; the problem engine and the questions for stations 04, 07 and 08; station 09 and the quiz. |
+| `assemble-week07.py` | Builds `derivatives-lab.html` in the same way as `assemble-week06.py`. |
+| `build-week07.py` | Turns `derivatives-lab.html` into the Week 7 offline file. |
+| `test-week07.js` | Headless check for the Week 7 Derivatives page. |
 | `extra-practice.py` | The 15 "More practice" questions for each of Weeks 1, 2, 3 and 5. It computes every answer, writes the working, and rewrites the marked block in the four body files and the Week 2 copy of `xp-app.js`. |
 | `xp-app.js` | Marks the More practice answers. Shared by Weeks 1, 2, 3 and 5. |
 | `test-extra-practice.js` | Headless check for the More practice station in any of the four built files. |
@@ -67,7 +72,9 @@ Run from the directory that holds the source files and the `mj` folder:
     python3 build-week05.py        # writes the Week 5 offline file
     python3 assemble-week06.py     # writes limits-lab.html
     python3 build-week06.py        # writes the Week 6 offline file
+    python3 assemble-week07.py     # writes derivatives-lab.html
+    python3 build-week07.py        # writes the Week 7 offline file
 
-Each build script writes to a timestamped filename. To test Weeks 3, 5 or 6, run
-`node test-week03.js <built file>`, `node test-week05.js <built file>` or `node test-week06.js <built file>`; it needs Playwright with Chromium. Copy the result over
+Each build script writes to a timestamped filename. To test Weeks 3, 5, 6 or 7, run
+`node test-week03.js <built file>`, `node test-week05.js <built file>`, `node test-week06.js <built file>` or `node test-week07.js <built file>`; it needs Playwright with Chromium. Copy the result over
 `weekNN/index.html`.
