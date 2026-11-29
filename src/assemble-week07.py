@@ -20,6 +20,15 @@ W7_CSS = """
 #sgRows .vq{margin-bottom:8px}
 #tbD .wl{font-family:var(--body);font-size:.92rem;margin-bottom:4px}
 .pw .xin{width:58px;font-size:.82rem;padding:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2);display:flex;flex-direction:column;gap:3px;min-width:0}
+.tile .tl{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile .tf{font-size:.9rem}
+.tile .tv{font-family:var(--mono);font-size:1.5rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+#s3 .dtab{margin-bottom:4px}
+#s9 .apps .cols{align-items:start}
+#s3 .dtab td:first-child{width:auto;white-space:nowrap}
+@media (max-width:560px){#s3 .dtab td:first-child{white-space:normal}}
 """
 
 

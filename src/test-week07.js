@@ -98,19 +98,21 @@ const results=[];function ok(name,cond,info){results.push((cond?'PASS ':'FAIL ')
   /* 6. station 04 */
   await go(3);
   await E(()=>{const s=document.getElementById('mnS');s.value='-2';s.dispatchEvent(new Event('input',{bubbles:true}));});
-  ok('6 tangent at x = −2 has gradient −4',/Gradient of the tangent: −4/.test(await E(()=>document.getElementById('mnOut').textContent)),await E(()=>document.getElementById('mnOut').textContent));
+  ok('6 tangent at x = −2 has gradient −4',/downhill/.test(await E(()=>document.getElementById('mnOut').textContent)),await E(()=>document.getElementById('mnOut').textContent));
+  ok('6 the two tiles show f(−2) = 4 and f′(−2) = −4',await E(()=>document.getElementById('mnF').textContent+'|'+document.getElementById('mnD').textContent)==='4|−4',await E(()=>document.getElementById('mnF').textContent+'|'+document.getElementById('mnD').textContent));
   const mn=await E(()=>{const r=[];[['mn1','9'],['mn1','6'],['mn2','3'],['mn2','-3']].forEach(a=>{document.getElementById(a[0]).value=a[1];document.getElementById(a[0]+'c').click();r.push(document.getElementById(a[0]+'s').className.replace('verdict ',''));});return r.join();});
   ok('6 gradient questions',mn==='no,ok,no,ok',mn);
 
   /* 7. station 05: the power rule demo for every n, against n·x^(n−1) worked out here */
   await go(4);
   const pr=await E(()=>{const sel=document.getElementById('prN'),out=[];for(let i=0;i<sel.options.length;i++){sel.value=i;sel.dispatchEvent(new Event('change'));document.getElementById('prS1').click();document.getElementById('prS2').click();out.push(sel.options[i].textContent);}return out.join(' ');});
-  ok('7 power rule demo runs for every power',pr==='2 3 7 10 1 0 −1 −2 1/2 3/2',pr);
+  ok('7 power rule demo runs for every power',pr==='2 3 7 10 1 −1 −2 1/2 3/2',pr);
   await p.waitForTimeout(500);
   ok('7 no MathJax errors in the demo',await E(()=>document.querySelectorAll('#prShow mjx-merror').length)===0);
 
   /* 8. station 06: term by term */
-  await go(5);await p.waitForTimeout(400);
+  await go(5);await p.waitForTimeout(700);
+  ok('8 a correct answer is shown in its usual written form',await E(()=>{const q=document.querySelectorAll('[data-vqgroup="rules"] .vq')[3];return /Correct/.test(q.querySelector('.vfb').textContent)&&!!q.querySelector('.vfb mjx-container');}));
   ok('8 default 2x³ − 3x² + 4 has a flat tangent at x = 1',/gradient of the tangent is[\s\S]*0\./.test(await E(()=>document.getElementById('tbOut').textContent))&&/flat/.test(await E(()=>document.getElementById('tbOut').textContent)),await E(()=>document.getElementById('tbOut').textContent));
   await E(()=>{const i=document.querySelector('#tbCtl input');i.value='1';i.dispatchEvent(new Event('input',{bubbles:true}));const s=document.getElementById('tbX');s.value='2';s.dispatchEvent(new Event('input',{bubbles:true}));});
   /* x³ − 3x² + 4 at x = 2: 3(4) − 6(2) = 0 */
@@ -153,6 +155,7 @@ const results=[];function ok(name,cond,info){results.push((cond?'PASS ':'FAIL ')
   /* w after 7 steps of w − (w − 3)/2 from 0: 3 − 3/2^7 = 381/128 */
   ok('10 gradient descent reaches w = 381/128 after 7 steps',await E(()=>document.getElementById('gdStep').disabled&&/Steps taken: 7/.test(document.getElementById('gdOut').textContent)&&/381/.test(document.getElementById('gdOut').textContent)),await E(()=>document.getElementById('gdOut').textContent.slice(0,80)));
   ok('10 which way to move',await E(()=>{const bs=document.querySelectorAll('#gdQ button');bs[0].click();const w=bs[0].classList.contains('wrong');bs[1].click();return w&&bs[1].classList.contains('right');}));
+  ok('10 position and speed tiles at t = 3',await E(()=>{const s=document.getElementById('spS');s.value='3';s.dispatchEvent(new Event('input',{bubbles:true}));return document.getElementById('spP').textContent+'|'+document.getElementById('spSp').textContent;})==='9|6');
   ok('10 speed at t = 4 is 8',await E(()=>{const r=[];['16','8'].forEach(v=>{document.getElementById('sp1').value=v;document.getElementById('sp1c').click();r.push(document.getElementById('sp1s').className);});return r.join();})==='verdict no,verdict ok');
 
   /* 11. the quiz, three sets, answered from the table above */

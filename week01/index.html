@@ -2236,6 +2236,11 @@ window.MathJax={
       }
       function right(){
         fb.textContent="Correct.";fb.classList.add("ok");
+        /* show the answer in its usual written form, such as 10x - 3 instead of 10x + (-3) */
+        if(q.dataset.tidy){
+          fb.innerHTML="Correct. \\( "+q.dataset.tidy+" \\)";
+          if(window.MathJax&&window.MathJax.typesetPromise)window.MathJax.typesetPromise([fb]).catch(function(){});
+        }
         q.dataset.ok="1";delete q.dataset.tries;update();
       }
       opts.forEach(function(o){

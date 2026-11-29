@@ -187,7 +187,9 @@ rewrite step and a tidy step, and `manyTerms` makes the steps for a polynomial. 
 from the numbers in the question. Three things differ from Week 6. Input boxes in a task template are
 written `[[0]]`, `[[1]]`, because `{0}` clashes with TeX such as `\\dfrac{1}{x^2}`. A step with no task no
 longer counts as "working shown". The shared code already has a variable called `single`, so do not use
-that name for a function. The tutorial slide for T06 Q1 differs from the tutorial paper. The lab follows
+that name for a function. When an answer is typed term by term, the page shows it in its usual written
+form beside "Correct.", such as 10x − 3 and not 10x + (−3). This comes from `data-tidy` on a quick check
+or a More practice question, and from `tidy` on a `manyTerms` task. The tutorial slide for T06 Q1 differs from the tutorial paper. The lab follows
 the paper.
 
 **MathJax extensions.** Only the extensions inside the tex-svg build work offline.

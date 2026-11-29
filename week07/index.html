@@ -460,6 +460,15 @@ details.more[open] summary{margin-bottom:4px}
 #sgRows .vq{margin-bottom:8px}
 #tbD .wl{font-family:var(--body);font-size:.92rem;margin-bottom:4px}
 .pw .xin{width:58px;font-size:.82rem;padding:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2);display:flex;flex-direction:column;gap:3px;min-width:0}
+.tile .tl{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile .tf{font-size:.9rem}
+.tile .tv{font-family:var(--mono);font-size:1.5rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+#s3 .dtab{margin-bottom:4px}
+#s9 .apps .cols{align-items:start}
+#s3 .dtab td:first-child{width:auto;white-space:nowrap}
+@media (max-width:560px){#s3 .dtab td:first-child{white-space:normal}}
 </style>
 </head>
 <body>
@@ -503,7 +512,7 @@ details.more[open] summary{margin-bottom:4px}
     </div>
     <h1>Introduction to Derivatives</h1>
     <div class="compact-line" id="compactLine" hidden></div>
-    <p class="sub hero-intro">A derivative tells us how steep a curve is at a point. In this lesson, you will learn how a limit gives the derivative and how to differentiate powers of \(x\) using simple rules. You will also explore how derivatives are used in computing.</p>
+    <p class="sub hero-intro">A derivative tells us how quickly something is changing at a point, which on a graph is the gradient of the curve there. In this lesson, you will learn how derivatives are connected to limits and how to differentiate using simple rules. You will also explore how derivatives are used in computing.</p>
   </header>
 
   <!-- ============ 1 ============ -->
@@ -593,9 +602,9 @@ details.more[open] summary{margin-bottom:4px}
     </div>
 
     <div class="panel">
-      <h3>A line has one gradient. A curve does not.</h3>
-      <p class="prose" style="font-size:.95rem">On a straight line, the gradient is the same between any two points. On a
-        curve, the steepness changes from point to point. The next station shows how to find the gradient of a curve at
+      <h3>A straight line has a constant gradient. A curve does not.</h3>
+      <p class="prose" style="font-size:.95rem">On a straight line, the gradient is the same between any two points. The gradient of a
+        curve can change from point to point. The next station shows how to find the gradient of a curve at
         one point.</p>
     </div>
   </section>
@@ -632,11 +641,18 @@ details.more[open] summary{margin-bottom:4px}
           <div class="verdict" id="scSay" hidden></div>
           <div class="math-tint" id="scReveal" hidden>
             <div class="math">\[ \text{gradient at } A = \lim_{h \to 0} \frac{\Delta y}{h} = 2 \]</div>
-            <p style="font-size:.9rem;color:var(--muted)">The green line touches the curve at A. It is called the
-              <b>tangent</b> at A. Its gradient, 2, is the <b>derivative</b> of \(x^2\) at \(x = 1\).</p>
+            <p style="font-size:.9rem;color:var(--muted)">The green line is the <b>tangent</b> to the curve at A. Its gradient
+              is the gradient of the curve at that point. This gradient, 2, is the <b>derivative</b> of \(x^2\) at \(x = 1\).</p>
           </div>
         </div>
       </div>
+      <table class="dtab">
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Average rate of change</td><td>The gradient of the secant between two points, A and B.</td></tr>
+          <tr><td>Instantaneous rate of change</td><td>The gradient of the tangent at one point, A. This is the derivative.</td></tr>
+        </tbody>
+      </table>
       <details class="more">
         <summary>Why not put B exactly on A?</summary>
         <p class="prose" style="font-size:.92rem;margin-top:10px">If B is on A, then \(\Delta y = 0\) and \(h = 0\), and
@@ -682,12 +698,23 @@ details.more[open] summary{margin-bottom:4px}
       <p class="prose" style="font-size:.93rem;color:var(--muted);margin-bottom:10px">For \(f(x) = x^2\), the gradient
         of the tangent at any point is \(2x\). Move the point along the curve and compare.</p>
       <div class="cols">
-        <div><svg class="gbox" id="mnBox" viewBox="0 0 400 320" role="img" aria-label="The curve y equals x squared with a tangent that moves"></svg></div>
+        <div>
+          <svg class="gbox" id="mnBox" viewBox="0 0 400 300" role="img" aria-label="The curve y equals x squared with a tangent that moves"></svg>
+          <p class="capt">The function \(f(x) = x^2\) and its tangent</p>
+          <svg class="gbox" id="mnBox2" viewBox="0 0 400 220" role="img" aria-label="The line y equals 2x, which is the derivative"></svg>
+          <p class="capt">The derivative \(f'(x) = 2x\)</p>
+        </div>
         <div>
           <div class="ctl" style="margin-top:6px">
-            <label for="mnS"><span>\(x\)</span><span class="v" id="mnV"></span></label>
-            <input type="range" id="mnS" min="-3" max="3" step="0.5" value="1">
+            <label for="mnS"><span>Move along the curve: \(x\)</span><span class="v" id="mnV"></span></label>
+            <input type="range" id="mnS" min="-3" max="3" step="0.1" value="1">
           </div>
+          <div class="tiles">
+            <div class="tile"><span class="tl">Original function</span><span class="tf">\(f(x) = x^2\)</span><span class="tv" id="mnF"></span><span class="tl">Function value</span></div>
+            <div class="tile"><span class="tl">Derivative</span><span class="tf">\(f'(x) = 2x\)</span><span class="tv" id="mnD"></span><span class="tl">Gradient</span></div>
+          </div>
+          <p class="prose" style="font-size:.9rem;margin:10px 0">The derivative is also a function. Its value at \(x\) is the
+            gradient of the original curve at \(x\).</p>
           <div class="work" id="mnOut" style="margin-top:0;text-align:left"></div>
           <div class="cq"><label for="mn1">What is the gradient of \(y = x^2\) at \(x = 3\)?</label>
             <div class="vrow"><input type="text" inputmode="decimal" class="vin" id="mn1"><button class="btn" id="mn1c" type="button">Check</button></div>
@@ -735,7 +762,7 @@ details.more[open] summary{margin-bottom:4px}
       <div class="math-tint">
         <div class="math">\[ \frac{d}{dx}\left(x^n\right) = nx^{n-1} \]</div>
         <p style="font-size:.9rem;color:var(--muted)">Bring the power down to the front. Then take 1 from the power.
-          The rule works for every real number \(n\), including negative numbers and fractions.</p>
+          The power rule also works with negative and fractional powers, wherever the derivative exists.</p>
       </div>
       <div class="vrow" style="justify-content:center;margin-top:6px">
         <label for="prN" style="font-size:.9rem">Try it with \(n =\)</label>
@@ -757,11 +784,6 @@ details.more[open] summary{margin-bottom:4px}
             <p style="font-size:.9rem;color:var(--muted)">\(k\) is a constant, such as 5. The graph of \(y = 5\) is a
               flat line. It does not go uphill or downhill, so its gradient is 0 everywhere.</p>
           </div>
-          <details class="more">
-            <summary>The power rule gives the same answer</summary>
-            <p class="prose" style="font-size:.92rem;margin-top:10px">Since \(x^0 = 1\), we can write \(5 = 5x^0\).
-              Bring the power down: \(5 \times 0 \times x^{-1} = 0\).</p>
-          </details>
         </div>
       </div>
     </div>
@@ -907,7 +929,7 @@ details.more[open] summary{margin-bottom:4px}
         </div>
         <div class="why vsol" hidden>\(-6x = -6x^1\), so \(\dfrac{dy}{dx} = -6 \times 1x^0 = -6\). The graph is a straight line with gradient \(-6\).</div>
       </div>
-      <div class="vq" data-ans="6,5,8">
+      <div class="vq" data-ans="6,5,8" data-tidy="f'(x) = 6x^5 + 8x">
         <div class="qt"><span class="qn">3.</span>Differentiate \(f(x) = x^6 + 4x^2\).</div>
         <div class="vrow">
           <span class="xv">\(f'(x) =\)</span>
@@ -919,7 +941,7 @@ details.more[open] summary{margin-bottom:4px}
         </div>
         <div class="why vsol" hidden>Differentiate each term: \(x^6\) gives \(6x^5\), and \(4x^2\) gives \(4 \times 2x = 8x\). So \(f'(x) = 6x^5 + 8x\).</div>
       </div>
-      <div class="vq" data-ans="10,-3">
+      <div class="vq" data-ans="10,-3" data-tidy="\dfrac{dy}{dx} = 10x - 3">
         <div class="qt"><span class="qn">4.</span>Differentiate \(y = 5x^2 - 3x + 8\).</div>
         <div class="vrow">
           <span class="xv">\(\dfrac{dy}{dx} =\)</span>
@@ -938,14 +960,14 @@ details.more[open] summary{margin-bottom:4px}
   <!-- ============ 7 ============ -->
   <section class="station" id="s7">
     <div class="station-head"><span class="num">07</span><h2>Polynomials and basic rational functions</h2><span class="eyebrow">80&ndash;95 min</span></div>
-    <p class="lede">Now put the five rules together. A polynomial is several terms added together. A basic rational function has a power of \(x\) on the bottom of a fraction.</p>
+    <p class="lede">Now put the five rules together. A polynomial contains terms with non-negative whole-number powers of \(x\). In this station, you will also differentiate simple fractions that have powers of \(x\) in the denominator.</p>
     <div class="panel">
       <h3>The method</h3>
       <ol class="steps" style="margin-top:8px">
         <li>Rewrite every root and every fraction as a power of \(x\).</li>
         <li>Differentiate one term at a time. Multiply the number in front by the power, then take 1 from the power.</li>
         <li>A constant term gives 0.</li>
-        <li>Write the final answer with positive powers.</li>
+        <li>Rewrite negative powers as fractions if required. Both forms are correct. For example, \(-3x^{-4} = -\dfrac{3}{x^4}\).</li>
       </ol>
     </div>
     <div id="poly"></div>
@@ -958,6 +980,25 @@ details.more[open] summary{margin-bottom:4px}
       working one step at a time.</p>
     <p class="note" style="margin:-8px 0 18px">Choose the questions you need to practise. You can complete the remaining
       questions after class.</p>
+    <details class="more" style="margin-bottom:18px">
+      <summary>Differentiation: quick reference</summary>
+      <div class="tscroll"><table class="ltab" style="margin-top:10px">
+        <thead><tr><th>Rule</th><th>Example</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><th>Constant</th><td>\(7\)</td><td>\(0\)</td></tr>
+          <tr><th>Power</th><td>\(x^5\)</td><td>\(5x^4\)</td></tr>
+          <tr><th>Constant multiple</th><td>\(3x^4\)</td><td>\(12x^3\)</td></tr>
+          <tr><th>Sum</th><td>\(x^3 + x^2\)</td><td>\(3x^2 + 2x\)</td></tr>
+          <tr><th>Difference</th><td>\(x^3 - x^2\)</td><td>\(3x^2 - 2x\)</td></tr>
+          <tr><th>Negative power</th><td>\(x^{-2}\)</td><td>\(-2x^{-3}\)</td></tr>
+          <tr><th>Fractional power</th><td>\(x^{\frac{1}{2}}\)</td><td>\(\frac{1}{2}x^{-\frac{1}{2}}\)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="math-tint">
+        <div class="math">\[ \frac{d}{dx}\left(ax^n\right) = anx^{n-1} \]</div>
+        <p style="font-size:.9rem;color:var(--muted)">Multiply the number in front by the power. Then take 1 from the power.</p>
+      </div>
+    </details>
     <div class="vgroup"><div class="vghead"><h3>Roots as powers</h3><span class="vtag">Q1</span></div><div id="pRoot"></div></div>
     <div class="vgroup"><div class="vghead"><h3>Polynomials</h3><span class="vtag">Q2, Q3, Q4 and Q5</span></div><div id="pPoly"></div></div>
     <div class="vgroup"><div class="vghead"><h3>Basic rational functions</h3><span class="vtag">Q6</span></div><div id="pRat"></div></div>
@@ -977,10 +1018,22 @@ details.more[open] summary{margin-bottom:4px}
           <div>
             <p class="prose" style="font-size:.9rem">A model has a setting \(w\). The loss \(L = (w - 3)^2 + 1\) measures
               how wrong the model is. Training tries to make the loss as small as possible. At each step, the computer
-              finds the gradient \(\dfrac{dL}{dw} = 2(w - 3)\) and moves \(w\) the opposite way.</p>
+              finds the gradient \(\dfrac{dL}{dw} = 2(w - 3)\) and moves \(w\) the opposite way. This method is called
+              <b>gradient descent</b>.</p>
             <div class="btnrow" style="margin-top:10px"><button class="btn primary" id="gdStep" type="button">Take a step</button><button class="btn" id="gdPlay" type="button">Play</button><button class="btn" id="gdReset" type="button">Reset</button></div>
             <div class="work" id="gdOut" style="text-align:left"></div>
             <p class="note">A simplified picture. Real models have many settings, not one.</p>
+            <div class="tscroll"><table class="ltab mini">
+              <thead><tr><th>\(w\)</th><th>Gradient \(2(w - 3)\)</th><th>To reduce the loss</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>&minus;6</td><td style="font-family:var(--body)">Move right</td></tr>
+                <tr><td>2</td><td>&minus;2</td><td style="font-family:var(--body)">Move right</td></tr>
+                <tr><td>3</td><td>0</td><td style="font-family:var(--body)">Lowest loss reached</td></tr>
+                <tr><td>4</td><td>2</td><td style="font-family:var(--body)">Move left</td></tr>
+                <tr><td>6</td><td>6</td><td style="font-family:var(--body)">Move left</td></tr>
+              </tbody>
+            </table></div>
+            <p class="prose" style="font-size:.88rem;margin-top:8px">A negative gradient means move right. A positive gradient means move left. At the lowest point the gradient is 0, so \(w\) stops moving.</p>
             <div class="cq"><p class="cql">At \(w = 0\) the gradient is negative. Which way should \(w\) move to reduce the loss?</p>
               <div class="opts" id="gdQ"></div><p class="why" id="gdQs" hidden></p></div>
           </div>
@@ -989,7 +1042,12 @@ details.more[open] summary{margin-bottom:4px}
       <div class="panel">
         <h3>2. Speed in a game</h3>
         <div class="cols">
-          <div><svg class="gbox" id="spBox" viewBox="0 0 400 280" role="img" aria-label="Distance against time for a game character"></svg></div>
+          <div>
+            <svg class="gbox" id="spBox" viewBox="0 0 400 250" role="img" aria-label="Distance against time for a game character"></svg>
+            <p class="capt">Position \(s(t) = t^2\)</p>
+            <svg class="gbox" id="spBox2" viewBox="0 0 400 210" role="img" aria-label="Speed against time for a game character"></svg>
+            <p class="capt">Speed \(v(t) = 2t\)</p>
+          </div>
           <div>
             <p class="prose" style="font-size:.9rem">A character starts to run. After \(t\) seconds it has moved
               \(s = t^2\) metres. Its speed is the rate of change of distance, which is the derivative
@@ -998,7 +1056,11 @@ details.more[open] summary{margin-bottom:4px}
               <label for="spS"><span>Time \(t\) in seconds</span><span class="v" id="spV"></span></label>
               <input type="range" id="spS" min="0" max="5" step="0.5" value="1">
             </div>
-            <div class="work" id="spOut" style="margin-top:0;text-align:left"></div>
+            <div class="tiles">
+              <div class="tile"><span class="tl">Position</span><span class="tf">\(s(t) = t^2\)</span><span class="tv" id="spP"></span><span class="tl">metres</span></div>
+              <div class="tile"><span class="tl">Speed</span><span class="tf">\(v(t) = 2t\)</span><span class="tv" id="spSp"></span><span class="tl">metres per second</span></div>
+            </div>
+            <div class="work" id="spOut" style="margin-top:10px;text-align:left"></div>
             <div class="cq"><label for="sp1">What is the speed at \(t = 4\) seconds, in metres per second?</label>
               <div class="vrow"><input type="text" inputmode="decimal" class="vin" id="sp1"><button class="btn" id="sp1c" type="button">Check</button></div>
               <div class="verdict" id="sp1s" hidden></div></div>
@@ -1040,7 +1102,7 @@ details.more[open] summary{margin-bottom:4px}
         <div class="why xhint" hidden>Divide the change in \(y\) by the change in \(x\).</div>
         <div class="why xsol" hidden><div class="xline">\[ m = \frac{\Delta y}{\Delta x} = \frac{11 - 3}{6 - 2} = \frac{8}{4} = 2 \]</div></div>
       </div>
-      <div class="xq" data-level="1">
+      <div class="xq" data-level="1" data-tidy="\dfrac{dy}{dx} = 9x^{8}">
         <div class="qt"><span class="qn">2.</span>Differentiate \(y = x^{9}\).<span class="vchip xl1">Level 1</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="9" data-tol="0.0006" aria-label="Question 2 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="8" data-tol="0.0006" aria-label="Question 2 answer, power of term 1"></span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
@@ -1055,11 +1117,11 @@ details.more[open] summary{margin-bottom:4px}
         <div class="why xsol" hidden><p class="xnote">\(-7\) is a constant. Its graph is a flat line, so the gradient is 0.</p><div class="xline">\[ \dfrac{dy}{dx} = 0 \]</div></div>
       </div>
       <div class="xq" data-level="1">
-        <div class="qt"><span class="qn">4.</span>Differentiate \(y = 5x\).<span class="vchip xl1">Level 1</span></div>
-        <div class="xans"><div class="xpart"><label class="xlab"><span>\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="5" data-tol="0.011" aria-label="Question 4 answer, box 1"></label></div></div>
+        <div class="qt"><span class="qn">4.</span>A function has a negative derivative at a point. What does this tell you about the curve at that point?<span class="vchip xl1">Level 1</span></div>
+        <div class="xans"><div class="xpart xchoice"><button class="btn xopt" type="button" aria-pressed="false">It is going uphill from left to right</button><button class="btn xopt" type="button" aria-pressed="false" data-right="1">It is going downhill from left to right</button><button class="btn xopt" type="button" aria-pressed="false">It is flat</button></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
-        <div class="why xhint" hidden>\(5x\) is \(5x^1\). Its graph is a straight line.</div>
-        <div class="why xsol" hidden><p class="xnote">\(5x\) gives \(5\).</p><div class="xline">\[ \dfrac{dy}{dx} = 5 \]</div><p class="xnote">The graph of \(y = 5x\) is a straight line with gradient 5.</p></div>
+        <div class="why xhint" hidden>The derivative at a point is the gradient of the tangent there.</div>
+        <div class="why xsol" hidden><p class="xnote">The derivative is the gradient of the tangent. A negative gradient means the tangent slopes downwards, so the curve is going downhill from left to right at that point.</p></div>
       </div>
       <div class="xq" data-level="1">
         <div class="qt"><span class="qn">5.</span>Write \(\dfrac{1}{x^6}\) as a power of \(x\). What is the power?<span class="vchip xl1">Level 1</span></div>
@@ -1069,34 +1131,34 @@ details.more[open] summary{margin-bottom:4px}
         <div class="why xsol" hidden><div class="xline">\[ \dfrac{1}{x^6} = x^{-6} \]</div></div>
       </div>
       <div class="xq" data-level="2">
-        <div class="qt"><span class="qn">6.</span>Differentiate \(y = 3x^{5}\).<span class="vchip xl2">Level 2</span></div>
-        <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="15" data-tol="0.0006" aria-label="Question 6 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="4" data-tol="0.0006" aria-label="Question 6 answer, power of term 1"></span></div></div>
+        <div class="qt"><span class="qn">6.</span>The derivative of a function is zero at a point. What does this tell you about the tangent at that point?<span class="vchip xl2">Level 2</span></div>
+        <div class="xans"><div class="xpart xchoice"><button class="btn xopt" type="button" aria-pressed="false">It is vertical</button><button class="btn xopt" type="button" aria-pressed="false">It slopes upwards</button><button class="btn xopt" type="button" aria-pressed="false" data-right="1">It is horizontal</button></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
-        <div class="why xhint" hidden>Keep the 3. Multiply it by the power, then take 1 from the power.</div>
-        <div class="why xsol" hidden><p class="xnote">\(3x^{5}\) gives \(3 \times 5x^{5 - 1} = 15x^{4}\).</p><div class="xline">\[ \dfrac{dy}{dx} = 15x^{4} \]</div></div>
+        <div class="why xhint" hidden>The derivative is the gradient of the tangent. Which kind of line has gradient 0?</div>
+        <div class="why xsol" hidden><p class="xnote">The derivative is the gradient of the tangent. A line with gradient 0 is flat, so the tangent is horizontal. For example, \(y = x^2\) has \(\dfrac{dy}{dx} = 2x\), which is 0 at \(x = 0\). The tangent at the lowest point of the curve is horizontal.</p></div>
       </div>
-      <div class="xq" data-level="2">
+      <div class="xq" data-level="2" data-tidy="f&#x27;(x) = 4x^{3} - 12x">
         <div class="qt"><span class="qn">7.</span>Differentiate \(f(x) = x^{4} - 6x^{2} + 3\).<span class="vchip xl2">Level 2</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(f'(x) =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="4" data-tol="0.0006" aria-label="Question 7 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="3" data-tol="0.0006" aria-label="Question 7 answer, power of term 1"></span><span class="xv">\(+\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-12" data-tol="0.0006" aria-label="Question 7 answer, number in front of term 2"><span class="xv">\(x\)</span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
         <div class="why xhint" hidden>Differentiate one term at a time. Type a minus sign for a negative number.</div>
         <div class="why xsol" hidden><p class="xnote">\(x^{4}\) gives \(4x^{4 - 1} = 4x^{3}\).</p><p class="xnote">\(-6x^{2}\) gives \(-6 \times 2x^{2 - 1} = -12x\).</p><p class="xnote">\(3\) is a constant, so it gives 0.</p><div class="xline">\[ f'(x) = 4x^{3} - 12x \]</div></div>
       </div>
-      <div class="xq" data-level="2">
+      <div class="xq" data-level="2" data-tidy="\dfrac{dy}{dx} = 6x^{2} + 8x - 9">
         <div class="qt"><span class="qn">8.</span>Differentiate \(y = 2x^{3} + 4x^{2} - 9x + 1\).<span class="vchip xl2">Level 2</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="6" data-tol="0.0006" aria-label="Question 8 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="2" data-tol="0.0006" aria-label="Question 8 answer, power of term 1"></span><span class="xv">\(+\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="8" data-tol="0.0006" aria-label="Question 8 answer, number in front of term 2"><span class="xv">\(x\)</span><span class="xv">\(+\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-9" data-tol="0.0006" aria-label="Question 8 answer, number in front of term 3"></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
         <div class="why xhint" hidden>Differentiate one term at a time. The constant gives 0.</div>
         <div class="why xsol" hidden><p class="xnote">\(2x^{3}\) gives \(2 \times 3x^{3 - 1} = 6x^{2}\).</p><p class="xnote">\(4x^{2}\) gives \(4 \times 2x^{2 - 1} = 8x\).</p><p class="xnote">\(-9x\) gives \(-9\).</p><p class="xnote">\(1\) is a constant, so it gives 0.</p><div class="xline">\[ \dfrac{dy}{dx} = 6x^{2} + 8x - 9 \]</div></div>
       </div>
-      <div class="xq" data-level="2">
+      <div class="xq" data-level="2" data-tidy="\dfrac{dy}{dx} = -4x^{-5}">
         <div class="qt"><span class="qn">9.</span>Differentiate \(y = \dfrac{1}{x^4}\). Rewrite it as a power first.<span class="vchip xl2">Level 2</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-4" data-tol="0.0006" aria-label="Question 9 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-5" data-tol="0.0006" aria-label="Question 9 answer, power of term 1"></span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
         <div class="why xhint" hidden>\(\dfrac{1}{x^4} = x^{-4}\). Bring \(-4\) down, then take 1 from the power.</div>
         <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ \dfrac{1}{x^4} = x^{-4} \]</div><p class="xnote">\(x^{-4}\) gives \((-4)x^{-4 - 1} = -4x^{-5}\).</p><div class="xline">\[ \dfrac{dy}{dx} = -4x^{-5} = -\dfrac{4}{x^5} \]</div></div>
       </div>
-      <div class="xq" data-level="2">
+      <div class="xq" data-level="2" data-tidy="\dfrac{dy}{dx} = \frac{1}{2}x^{-\frac{1}{2}}">
         <div class="qt"><span class="qn">10.</span>Differentiate \(y = \sqrt{x}\). Type the fractions as 1/2 and so on.<span class="vchip xl2">Level 2</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="1/2" data-tol="0.0006" aria-label="Question 10 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-1/2" data-tol="0.0006" aria-label="Question 10 answer, power of term 1"></span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
@@ -1111,20 +1173,20 @@ details.more[open] summary{margin-bottom:4px}
         <div class="why xsol" hidden><p class="xnote">\(x^{3}\) gives \(3x^{3 - 1} = 3x^{2}\).</p><p class="xnote">\(-2x\) gives \(-2\).</p><div class="xline">\[ \dfrac{dy}{dx} = 3x^{2} - 2 \]</div><div class="xline">\[ \text{At } x = 2:\quad \dfrac{dy}{dx} = 3(2)^2 - 2 = 10 \]</div></div>
       </div>
       <div class="xq" data-level="3">
-        <div class="qt"><span class="qn">12.</span>Differentiate \(y = \dfrac{7}{x^2}\).<span class="vchip xl3">Level 3</span></div>
-        <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-14" data-tol="0.0006" aria-label="Question 12 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-3" data-tol="0.0006" aria-label="Question 12 answer, power of term 1"></span></div></div>
+        <div class="qt"><span class="qn">12.</span>Two functions have the same derivative. Must they be the same function?<span class="vchip xl3">Level 3</span></div>
+        <div class="xans"><div class="xpart xchoice"><button class="btn xopt" type="button" aria-pressed="false">Yes, always</button><button class="btn xopt" type="button" aria-pressed="false" data-right="1">No, they can differ by a constant</button><button class="btn xopt" type="button" aria-pressed="false">No, they can differ by a multiple of \(x\)</button></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
-        <div class="why xhint" hidden>Write it as \(7x^{-2}\) first. The 7 stays in front.</div>
-        <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ \dfrac{7}{x^2} = 7x^{-2} \]</div><p class="xnote">\(7x^{-2}\) gives \(7 \times (-2)x^{-2 - 1} = -14x^{-3}\).</p><div class="xline">\[ \dfrac{dy}{dx} = -14x^{-3} = -\dfrac{14}{x^3} \]</div></div>
+        <div class="why xhint" hidden>Differentiate \(x^2 + 1\) and \(x^2 + 5\). Compare the two answers.</div>
+        <div class="why xsol" hidden><p class="xnote">\(x^2 + 1\) and \(x^2 + 5\) are different functions, but both have the derivative \(2x\), because a constant gives 0.</p><p class="xnote">So two functions with the same derivative can differ by a constant. Their graphs have the same shape. One is the other moved up or down.</p></div>
       </div>
-      <div class="xq" data-level="3">
+      <div class="xq" data-level="3" data-tidy="\dfrac{dy}{dx} = 3x^{-\frac{2}{3}}">
         <div class="qt"><span class="qn">13.</span>Differentiate \(y = 9\sqrt[3]{x}\). Type the power as a fraction.<span class="vchip xl3">Level 3</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="3" data-tol="0.0006" aria-label="Question 13 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-2/3" data-tol="0.0006" aria-label="Question 13 answer, power of term 1"></span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
         <div class="why xhint" hidden>A cube root is the power \(\frac{1}{3}\). Multiply 9 by \(\frac{1}{3}\), then take 1 from the power.</div>
         <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ 9\sqrt[3]{x} = 9x^{\frac{1}{3}} \]</div><p class="xnote">\(9x^{\frac{1}{3}}\) gives \(9 \times \frac{1}{3}x^{\frac{1}{3} - 1} = 3x^{-\frac{2}{3}}\).</p><div class="xline">\[ \dfrac{dy}{dx} = 3x^{-\frac{2}{3}} = \dfrac{3}{x^{\frac{2}{3}}} \]</div></div>
       </div>
-      <div class="xq" data-level="3">
+      <div class="xq" data-level="3" data-tidy="f&#x27;(x) = 12x^{2} + 3x^{-2}">
         <div class="qt"><span class="qn">14.</span>Differentiate \(f(x) = 4x^3 - \dfrac{3}{x}\).<span class="vchip xl3">Level 3</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(f'(x) =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="12" data-tol="0.0006" aria-label="Question 14 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="2" data-tol="0.0006" aria-label="Question 14 answer, power of term 1"></span><span class="xv">\(+\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="3" data-tol="0.0006" aria-label="Question 14 answer, number in front of term 2"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-2" data-tol="0.0006" aria-label="Question 14 answer, power of term 2"></span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
@@ -1723,7 +1785,7 @@ window.MathJax={
         fb.classList.remove("ok","no");
         if(!any){fb.textContent="Type an answer first.";return;}
         if(blank){fb.textContent="Fill in every box.";fb.classList.add("no");return;}
-        if(all){fb.textContent="Correct.";fb.classList.add("ok");q.dataset.ok="1";update();}
+        if(all){fb.textContent="Correct.";if(q.dataset.tidy){fb.innerHTML="Correct. \\( "+q.dataset.tidy+" \\)";retex(fb);}fb.classList.add("ok");q.dataset.ok="1";update();}
         else{var tries=(+q.dataset.tries||0)+1;q.dataset.tries=tries;var hint=(VHINTS[gname]||[])[qi];
           fb.textContent=(tries===1&&hint)?"Not yet. "+hint:"Still not right. Open the working for the full steps.";fb.classList.add("no");}
       }
@@ -1909,13 +1971,15 @@ window.MathJax={
   (function(){
     var svg=$("mnBox");if(!svg)return;
     var P=GPlot(svg,{x:[-3.5,3.5],y:[-2,10],xstep:1,ystep:2});
+    var P2=GPlot($("mnBox2"),{x:[-3.5,3.5],y:[-7,7],xstep:1,ystep:2,ylabel:"f'(x)"});
     function draw(){
       var x=+$("mnS").value,y=x*x,m=2*x;
       P.clear().axes().curve(function(t){return t*t;},-3.5,3.5,CF,2.4);
       P.line(-3.5,y+m*(-3.5-x),3.5,y+m*(3.5-x),CG,2.2).filled(x,y,CL);
-      $("mnV").textContent=neat(x);
-      $("mnOut").innerHTML="Point: ("+neat(x)+", "+neat(y)+")<br>Gradient of the tangent: <b>"+neat(m)+"</b><br>\\( f'("+x+") = 2("+x+") = "+m+" \\)<br>"+
-        (m===0?"The tangent is flat at the lowest point.":m>0?"The curve goes uphill here, and the derivative is positive.":"The curve goes downhill here, and the derivative is negative.");
+      P2.clear().axes().line(-3.5,-7,3.5,7,CG,2.4).line(x,0,x,m,CM,1.2,true).filled(x,m,CG);
+      $("mnV").textContent=num(x);$("mnF").textContent=num(y);$("mnD").textContent=num(m);
+      $("mnOut").innerHTML="Point on the curve: ("+num(x)+", "+num(y)+")<br>\\( f'("+(+x.toFixed(4))+") = 2("+(+x.toFixed(4))+") = "+(+m.toFixed(4))+" \\)<br>"+
+        (Math.abs(m)<1e-9?"The tangent is flat at the lowest point.":m>0?"The curve goes uphill here, and the derivative is positive.":"The curve goes downhill here, and the derivative is negative.");
       retex($("mnOut"));
     }
     $("mnS").addEventListener("input",draw);
@@ -1929,15 +1993,14 @@ window.MathJax={
      ================================================================ */
   (function(){
     var sel=$("prN");if(!sel)return;
-    var NS_=[["2",F(2)],["3",F(3)],["7",F(7)],["10",F(10)],["1",F(1)],["0",F(0)],["\u22121",F(-1)],["\u22122",F(-2)],["1/2",F(1,2)],["3/2",F(3,2)]],stage=0;
+    var NS_=[["2",F(2)],["3",F(3)],["7",F(7)],["10",F(10)],["1",F(1)],["\u22121",F(-1)],["\u22122",F(-2)],["1/2",F(1,2)],["3/2",F(3,2)]],stage=0;
     NS_.forEach(function(o,i){var op=document.createElement("option");op.value=i;op.textContent=o[0];sel.appendChild(op);});
     function show(){
       var n=NS_[+sel.value][1],nt=ftex(n),lines=["\\[ \\frac{d}{dx}\\left(x^{"+nt+"}\\right) \\]"];
       if(stage>=1)lines.push("<p class='wnote'>Bring the power down to the front.</p>\\[ \\boxed{"+nt+"}\\;x^{"+nt+"} \\]");
       if(stage>=2){
         var res=mono(n,fsub(n,F(1))),extra="";
-        if(n.n===0)extra="<p class='wnote'>\\(x^0 = 1\\) is a constant, and 0 times anything is 0. This is the constant rule.</p>";
-        else if(n.n===1&&n.d===1)extra="<p class='wnote'>\\(x^0 = 1\\), so the answer is 1. The line \\(y = x\\) has gradient 1.</p>";
+        if(n.n===1&&n.d===1)extra="<p class='wnote'>\\(x^0 = 1\\), so the answer is 1. The line \\(y = x\\) has gradient 1.</p>";
         else if(n.n<0)extra="<p class='wnote'>With a positive power this is \\("+(function(){var c=n,p=fsub(F(1),n);return (c.n<0?"-":"")+"\\dfrac{"+Math.abs(c.n)+"}{x^{"+ftex(p)+"}}";})()+"\\).</p>";
         lines.push("<p class='wnote'>Take 1 from the power.</p>\\[ "+nt+"\\,x^{"+nt+" - 1} = "+res+" \\]"+extra);
       }
@@ -2030,7 +2093,7 @@ window.MathJax={
           if(p[1]&&matches(p[1],fadd(n,F(1))))return "Take 1 from the power. Do not add 1.";
           if(p[0]&&matches(p[0],fsub(F(0),d[0])))return "Check the sign of the number in front.";
           return "a is the number in front multiplied by the power. b is the power minus 1.";}}});
-    if(o.tidy)steps.push({title:"Write with a positive power",learn:["\\[ "+mono(d[0],d[1])+" = "+o.tidy+" \\]",P_(o.tidyNote||"A negative power on the top becomes a positive power on the bottom.")],task:{kind:"none"}});
+    if(o.tidy)steps.push({title:"Rewrite as a fraction",learn:["\\[ "+mono(d[0],d[1])+" = "+o.tidy+" \\]",P_(o.tidyNote||"A negative power on the top becomes a positive power on the bottom. Both forms are correct.")],task:{kind:"none"}});
     return {name:o.name,tag:o.tag,q:o.q,steps:steps};
   }
   /* several terms: [[c,n],...] */
@@ -2047,7 +2110,7 @@ window.MathJax={
     var tpl="\\( "+o.lhs+" = \\) "+live.map(function(i,k){var p=D[i][1];return "[["+k+"]]"+(p.n===0?"":"\\( "+mono(1,p)+" \\)");}).join(" \\(+\\) ");
     return {name:o.name,tag:o.tag,q:o.q,steps:[
       {title:"Differentiate each term",learn:[P_("Differentiate one term at a time.")].concat(lines),
-       task:{kind:"num",tpl:tpl,ans:live.map(function(i){return D[i][0];}),
+       task:{kind:"num",tpl:tpl,tidy:o.lhs+" = "+polyTex(D),ans:live.map(function(i){return D[i][0];}),
          hint:"Multiply each number in front by its power. Type a minus sign for a negative number.",
          diag:function(p){
            for(var k=0;k<live.length;k++){var i=live[k];
@@ -2196,7 +2259,7 @@ window.MathJax={
         if(!any){say(false,"Type an answer first.");return;}
         if(P.some(function(p){return !p;})){say(false,"Fill in every box. Whole numbers, decimals and fractions like 9/7 are all fine.");return;}
         if(all){done[si]=true;var exactNote=t.ans.some(function(a){return a.d!==1&&a.d%2!==0&&a.d%5!==0;})&&P.some(function(p){return p.typedDec;});
-          say(true,exactNote?"Correct value. Write it as the exact fraction in your working.":"Correct.");paint();}
+          say(true,exactNote?"Correct value. Write it as the exact fraction in your working.":"Correct.");if(t.tidy&&!exactNote){fb.innerHTML="Correct. \\( "+t.tidy+" \\)";retex(fb);}paint();}
         else say(false,t.diag(P));
       }
       prac.querySelector("[data-t=check]").addEventListener("click",check);
@@ -2318,12 +2381,14 @@ window.MathJax={
   (function(){
     var svg=$("spBox");if(!svg)return;
     var P=GPlot(svg,{x:[0,5.5],y:[0,30],xstep:1,ystep:5,xlabel:"t",ylabel:"s"});
+    var P2=GPlot($("spBox2"),{x:[0,5.5],y:[0,12],xstep:1,ystep:3,xlabel:"t",ylabel:"v"});
     function draw(){
       var t=+$("spS").value,s=t*t,v=2*t;
       P.clear().axes().curve(function(x){return x*x;},0,5.5,CF,2.4);
       P.line(t-2,s-2*v,t+2,s+2*v,CG,2).filled(t,s,CL);
-      $("spV").textContent=neat(t)+" s";
-      $("spOut").innerHTML="Distance: \\( s = "+t+"^2 = "+s+" \\) m<br>Speed: \\( \\dfrac{ds}{dt} = 2("+t+") = "+v+" \\) m/s<br>"+(t===0?"At the start, the character is not moving yet.":"The steeper the tangent, the faster the character is moving.");
+      P2.clear().axes().line(0,0,5.5,11,CG,2.4).line(t,0,t,v,CM,1.2,true).filled(t,v,CG);
+      $("spV").textContent=neat(t)+" s";$("spP").textContent=neat(s);$("spSp").textContent=neat(v);
+      $("spOut").innerHTML="\\( \\dfrac{ds}{dt} = 2("+t+") = "+v+" \\) m/s<br>"+(t===0?"At the start, the character is not moving yet.":"The steeper the tangent on the position graph, the higher the point on the speed graph.");
       retex($("spOut"));
     }
     $("spS").addEventListener("input",draw);
@@ -2449,6 +2514,11 @@ window.MathJax={
       }
       function right(){
         fb.textContent="Correct.";fb.classList.add("ok");
+        /* show the answer in its usual written form, such as 10x - 3 instead of 10x + (-3) */
+        if(q.dataset.tidy){
+          fb.innerHTML="Correct. \\( "+q.dataset.tidy+" \\)";
+          if(window.MathJax&&window.MathJax.typesetPromise)window.MathJax.typesetPromise([fb]).catch(function(){});
+        }
         q.dataset.ok="1";delete q.dataset.tries;update();
       }
       opts.forEach(function(o){

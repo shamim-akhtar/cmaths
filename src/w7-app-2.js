@@ -106,7 +106,7 @@
         fb.classList.remove("ok","no");
         if(!any){fb.textContent="Type an answer first.";return;}
         if(blank){fb.textContent="Fill in every box.";fb.classList.add("no");return;}
-        if(all){fb.textContent="Correct.";fb.classList.add("ok");q.dataset.ok="1";update();}
+        if(all){fb.textContent="Correct.";if(q.dataset.tidy){fb.innerHTML="Correct. \\( "+q.dataset.tidy+" \\)";retex(fb);}fb.classList.add("ok");q.dataset.ok="1";update();}
         else{var tries=(+q.dataset.tries||0)+1;q.dataset.tries=tries;var hint=(VHINTS[gname]||[])[qi];
           fb.textContent=(tries===1&&hint)?"Not yet. "+hint:"Still not right. Open the working for the full steps.";fb.classList.add("no");}
       }
@@ -292,13 +292,15 @@
   (function(){
     var svg=$("mnBox");if(!svg)return;
     var P=GPlot(svg,{x:[-3.5,3.5],y:[-2,10],xstep:1,ystep:2});
+    var P2=GPlot($("mnBox2"),{x:[-3.5,3.5],y:[-7,7],xstep:1,ystep:2,ylabel:"f'(x)"});
     function draw(){
       var x=+$("mnS").value,y=x*x,m=2*x;
       P.clear().axes().curve(function(t){return t*t;},-3.5,3.5,CF,2.4);
       P.line(-3.5,y+m*(-3.5-x),3.5,y+m*(3.5-x),CG,2.2).filled(x,y,CL);
-      $("mnV").textContent=neat(x);
-      $("mnOut").innerHTML="Point: ("+neat(x)+", "+neat(y)+")<br>Gradient of the tangent: <b>"+neat(m)+"</b><br>\\( f'("+x+") = 2("+x+") = "+m+" \\)<br>"+
-        (m===0?"The tangent is flat at the lowest point.":m>0?"The curve goes uphill here, and the derivative is positive.":"The curve goes downhill here, and the derivative is negative.");
+      P2.clear().axes().line(-3.5,-7,3.5,7,CG,2.4).line(x,0,x,m,CM,1.2,true).filled(x,m,CG);
+      $("mnV").textContent=num(x);$("mnF").textContent=num(y);$("mnD").textContent=num(m);
+      $("mnOut").innerHTML="Point on the curve: ("+num(x)+", "+num(y)+")<br>\\( f'("+(+x.toFixed(4))+") = 2("+(+x.toFixed(4))+") = "+(+m.toFixed(4))+" \\)<br>"+
+        (Math.abs(m)<1e-9?"The tangent is flat at the lowest point.":m>0?"The curve goes uphill here, and the derivative is positive.":"The curve goes downhill here, and the derivative is negative.");
       retex($("mnOut"));
     }
     $("mnS").addEventListener("input",draw);
@@ -312,15 +314,14 @@
      ================================================================ */
   (function(){
     var sel=$("prN");if(!sel)return;
-    var NS_=[["2",F(2)],["3",F(3)],["7",F(7)],["10",F(10)],["1",F(1)],["0",F(0)],["\u22121",F(-1)],["\u22122",F(-2)],["1/2",F(1,2)],["3/2",F(3,2)]],stage=0;
+    var NS_=[["2",F(2)],["3",F(3)],["7",F(7)],["10",F(10)],["1",F(1)],["\u22121",F(-1)],["\u22122",F(-2)],["1/2",F(1,2)],["3/2",F(3,2)]],stage=0;
     NS_.forEach(function(o,i){var op=document.createElement("option");op.value=i;op.textContent=o[0];sel.appendChild(op);});
     function show(){
       var n=NS_[+sel.value][1],nt=ftex(n),lines=["\\[ \\frac{d}{dx}\\left(x^{"+nt+"}\\right) \\]"];
       if(stage>=1)lines.push("<p class='wnote'>Bring the power down to the front.</p>\\[ \\boxed{"+nt+"}\\;x^{"+nt+"} \\]");
       if(stage>=2){
         var res=mono(n,fsub(n,F(1))),extra="";
-        if(n.n===0)extra="<p class='wnote'>\\(x^0 = 1\\) is a constant, and 0 times anything is 0. This is the constant rule.</p>";
-        else if(n.n===1&&n.d===1)extra="<p class='wnote'>\\(x^0 = 1\\), so the answer is 1. The line \\(y = x\\) has gradient 1.</p>";
+        if(n.n===1&&n.d===1)extra="<p class='wnote'>\\(x^0 = 1\\), so the answer is 1. The line \\(y = x\\) has gradient 1.</p>";
         else if(n.n<0)extra="<p class='wnote'>With a positive power this is \\("+(function(){var c=n,p=fsub(F(1),n);return (c.n<0?"-":"")+"\\dfrac{"+Math.abs(c.n)+"}{x^{"+ftex(p)+"}}";})()+"\\).</p>";
         lines.push("<p class='wnote'>Take 1 from the power.</p>\\[ "+nt+"\\,x^{"+nt+" - 1} = "+res+" \\]"+extra);
       }

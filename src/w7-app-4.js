@@ -36,12 +36,14 @@
   (function(){
     var svg=$("spBox");if(!svg)return;
     var P=GPlot(svg,{x:[0,5.5],y:[0,30],xstep:1,ystep:5,xlabel:"t",ylabel:"s"});
+    var P2=GPlot($("spBox2"),{x:[0,5.5],y:[0,12],xstep:1,ystep:3,xlabel:"t",ylabel:"v"});
     function draw(){
       var t=+$("spS").value,s=t*t,v=2*t;
       P.clear().axes().curve(function(x){return x*x;},0,5.5,CF,2.4);
       P.line(t-2,s-2*v,t+2,s+2*v,CG,2).filled(t,s,CL);
-      $("spV").textContent=neat(t)+" s";
-      $("spOut").innerHTML="Distance: \\( s = "+t+"^2 = "+s+" \\) m<br>Speed: \\( \\dfrac{ds}{dt} = 2("+t+") = "+v+" \\) m/s<br>"+(t===0?"At the start, the character is not moving yet.":"The steeper the tangent, the faster the character is moving.");
+      P2.clear().axes().line(0,0,5.5,11,CG,2.4).line(t,0,t,v,CM,1.2,true).filled(t,v,CG);
+      $("spV").textContent=neat(t)+" s";$("spP").textContent=neat(s);$("spSp").textContent=neat(v);
+      $("spOut").innerHTML="\\( \\dfrac{ds}{dt} = 2("+t+") = "+v+" \\) m/s<br>"+(t===0?"At the start, the character is not moving yet.":"The steeper the tangent on the position graph, the higher the point on the speed graph.");
       retex($("spOut"));
     }
     $("spS").addEventListener("input",draw);

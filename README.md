@@ -118,13 +118,13 @@ This lab supports Tutorial 06. It covers what a derivative is, how a limit gives
 |---|---|---|
 | 01 | Limits recall | Review limits with flashcards and three quick checks. |
 | 02 | Gradient of a straight line | Drag two points, see the change in y and the change in x, and build a line with a given gradient. |
-| 03 | From a secant to a tangent | Move point B towards point A on y = x² and watch the gradient settle. Decide the sign of the derivative at five points on a curve. |
-| 04 | Finding a derivative with a limit | Follow the limit definition for x², try it for 5x, and compare the tangent with f'(x) = 2x. |
+| 03 | From a secant to a tangent | Move point B towards point A on y = x² and watch the gradient settle. Meet average and instantaneous rates of change. Decide the sign of the derivative at five points on a curve. |
+| 04 | Finding a derivative with a limit | Follow the limit definition for x², try it for 5x, and compare the function with its derivative on two graphs. |
 | 05 | Power rule and constant rule | Spot the pattern, apply the power rule one move at a time, and rewrite fractions and roots as powers. |
 | 06 | Constant multiple, sum and difference rules | Build a function with up to three terms and see each term differentiated, with the tangent on a graph. |
 | 07 | Polynomials and basic rational functions | Work through three examples in Learn or Practice mode. |
-| 08 | Tutorial questions | Work through Tutorial Q1 to Q6 and three extra questions in Learn or Practice mode. |
-| 09 | Derivatives in computing | Step a model downhill on a loss curve, and find the speed of a game character. |
+| 08 | Tutorial questions | Work through Tutorial Q1 to Q6 and three extra questions in Learn or Practice mode, with a quick reference table of the rules. |
+| 09 | Derivatives in computing | Follow gradient descent on a loss curve, and compare the position and speed of a game character. |
 | 10 | Exit quiz | Answer six questions chosen from a small bank, and retake with a new set. |
 | 11 | More practice | Answer 15 extra questions at three levels of difficulty in your own time, with hints and full working. |
 

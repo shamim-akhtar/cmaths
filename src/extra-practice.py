@@ -144,10 +144,11 @@ def terms(ts, lead=''):
 def choice(opts, right):
     return {'kind': 'choice', 'opts': opts, 'right': right}
 
-def Q(level, q, parts, hint, sol):
+def Q(level, q, parts, hint, sol, tidy=None):
+    """tidy is TeX for the answer in its usual written form, shown beside "Correct." """
     if isinstance(parts, dict):
         parts = [parts]
-    return {'level': level, 'q': q, 'parts': parts, 'hint': hint, 'sol': sol}
+    return {'level': level, 'q': q, 'parts': parts, 'hint': hint, 'sol': sol, 'tidy': tidy}
 
 # ---------------------------------------------------------------- working that is written by rule
 def det2_work(M, name):
@@ -645,37 +646,39 @@ def week7():
     # 2
     ts = [(1, 9)]
     qs.append(Q(1, 'Differentiate ' + I('y = ' + poly(ts)) + '.', terms(dts(ts), lead=I(dydx + ' =')),
-        'Bring the power down to the front. Then take 1 from the power.', dwork(ts, dydx)))
+        'Bring the power down to the front. Then take 1 from the power.', dwork(ts, dydx), tidy=dydx + ' = ' + poly(dts(ts))))
     # 3
     qs.append(Q(1, 'Differentiate ' + I('y = -7') + '.', nums([0], labels=[I(dydx + ' =')]),
         'What is the gradient of a flat line?', P(I('-7') + ' is a constant. Its graph is a flat line, so the gradient is 0.') + D(dydx + ' = 0')))
     # 4
-    ts = [(5, 1)]
-    qs.append(Q(1, 'Differentiate ' + I('y = 5x') + '.', nums([5], labels=[I(dydx + ' =')]),
-        I('5x') + ' is ' + I('5x^1') + '. Its graph is a straight line.', dwork(ts, dydx) + P('The graph of ' + I('y = 5x') + ' is a straight line with gradient 5.')))
+    qs.append(Q(1, 'A function has a negative derivative at a point. What does this tell you about the curve at that point?',
+        choice(['It is going uphill from left to right', 'It is going downhill from left to right', 'It is flat'], 1),
+        'The derivative at a point is the gradient of the tangent there.',
+        P('The derivative is the gradient of the tangent. A negative gradient means the tangent slopes downwards, so the curve is going downhill from left to right at that point.')))
     # 5
     qs.append(Q(1, 'Write ' + I(r'\dfrac{1}{x^6}') + ' as a power of ' + I('x') + '. What is the power?', nums([-6], labels=['Power =']),
         'A power on the bottom of a fraction becomes a negative power on the top.', D(r'\dfrac{1}{x^6} = x^{-6}')))
     # 6
-    ts = [(3, 5)]
-    qs.append(Q(2, 'Differentiate ' + I('y = ' + poly(ts)) + '.', terms(dts(ts), lead=I(dydx + ' =')),
-        'Keep the 3. Multiply it by the power, then take 1 from the power.', dwork(ts, dydx)))
+    qs.append(Q(2, 'The derivative of a function is zero at a point. What does this tell you about the tangent at that point?',
+        choice(['It is vertical', 'It slopes upwards', 'It is horizontal'], 2),
+        'The derivative is the gradient of the tangent. Which kind of line has gradient 0?',
+        P('The derivative is the gradient of the tangent. A line with gradient 0 is flat, so the tangent is horizontal. For example, ' + I('y = x^2') + ' has ' + I(dydx + ' = 2x') + ', which is 0 at ' + I('x = 0') + '. The tangent at the lowest point of the curve is horizontal.')))
     # 7
     ts = [(1, 4), (-6, 2), (3, 0)]
     qs.append(Q(2, 'Differentiate ' + I('f(x) = ' + poly(ts)) + '.', terms(live(dts(ts)), lead=I(fdx + ' =')),
-        'Differentiate one term at a time. Type a minus sign for a negative number.', dwork(ts, fdx)))
+        'Differentiate one term at a time. Type a minus sign for a negative number.', dwork(ts, fdx), tidy=fdx + ' = ' + poly(dts(ts))))
     # 8
     ts = [(2, 3), (4, 2), (-9, 1), (1, 0)]
     qs.append(Q(2, 'Differentiate ' + I('y = ' + poly(ts)) + '.', terms(live(dts(ts)), lead=I(dydx + ' =')),
-        'Differentiate one term at a time. The constant gives 0.', dwork(ts, dydx)))
+        'Differentiate one term at a time. The constant gives 0.', dwork(ts, dydx), tidy=dydx + ' = ' + poly(dts(ts))))
     # 9
     ts = [(1, -4)]
     qs.append(Q(2, 'Differentiate ' + I(r'y = \dfrac{1}{x^4}') + '. Rewrite it as a power first.', terms(dts(ts), lead=I(dydx + ' =')),
-        I(r'\dfrac{1}{x^4} = x^{-4}') + '. Bring ' + I('-4') + ' down, then take 1 from the power.', dwork(ts, dydx, rewrite=r'\dfrac{1}{x^4}', tidy=r'-\dfrac{4}{x^5}')))
+        I(r'\dfrac{1}{x^4} = x^{-4}') + '. Bring ' + I('-4') + ' down, then take 1 from the power.', dwork(ts, dydx, rewrite=r'\dfrac{1}{x^4}', tidy=r'-\dfrac{4}{x^5}'), tidy=dydx + ' = ' + poly(dts(ts))))
     # 10
     ts = [(1, Fr(1, 2))]
     qs.append(Q(2, 'Differentiate ' + I(r'y = \sqrt{x}') + '. Type the fractions as 1/2 and so on.', terms(dts(ts), lead=I(dydx + ' =')),
-        'A square root is the power ' + I(r'\frac{1}{2}') + '. Then ' + I(r'\frac{1}{2} - 1 = -\frac{1}{2}') + '.', dwork(ts, dydx, rewrite=r'\sqrt{x}', tidy=r'\dfrac{1}{2\sqrt{x}}')))
+        'A square root is the power ' + I(r'\frac{1}{2}') + '. Then ' + I(r'\frac{1}{2} - 1 = -\frac{1}{2}') + '.', dwork(ts, dydx, rewrite=r'\sqrt{x}', tidy=r'\dfrac{1}{2\sqrt{x}}'), tidy=dydx + ' = ' + poly(dts(ts))))
     # 11
     ts = [(1, 3), (-2, 1)]
     d = dts(ts); x0 = 2
@@ -685,17 +688,19 @@ def week7():
         dwork(ts, dydx) + D(r'\text{At } x = %d:\quad %s = 3(%d)^2 - 2 = %s' % (x0, dydx, x0, n(g)))))
     assert g == 3 * x0 ** 2 - 2
     # 12
-    ts = [(7, -2)]
-    qs.append(Q(3, 'Differentiate ' + I(r'y = \dfrac{7}{x^2}') + '.', terms(dts(ts), lead=I(dydx + ' =')),
-        'Write it as ' + I('7x^{-2}') + ' first. The 7 stays in front.', dwork(ts, dydx, rewrite=r'\dfrac{7}{x^2}', tidy=r'-\dfrac{14}{x^3}')))
+    qs.append(Q(3, 'Two functions have the same derivative. Must they be the same function?',
+        choice(['Yes, always', 'No, they can differ by a constant', 'No, they can differ by a multiple of ' + I('x')], 1),
+        'Differentiate ' + I('x^2 + 1') + ' and ' + I('x^2 + 5') + '. Compare the two answers.',
+        P(I('x^2 + 1') + ' and ' + I('x^2 + 5') + ' are different functions, but both have the derivative ' + I('2x') + ', because a constant gives 0.')
+        + P('So two functions with the same derivative can differ by a constant. Their graphs have the same shape. One is the other moved up or down.')))
     # 13
     ts = [(9, Fr(1, 3))]
     qs.append(Q(3, 'Differentiate ' + I(r'y = 9\sqrt[3]{x}') + '. Type the power as a fraction.', terms(dts(ts), lead=I(dydx + ' =')),
-        'A cube root is the power ' + I(r'\frac{1}{3}') + '. Multiply 9 by ' + I(r'\frac{1}{3}') + ', then take 1 from the power.', dwork(ts, dydx, rewrite=r'9\sqrt[3]{x}', tidy=r'\dfrac{3}{x^{\frac{2}{3}}}')))
+        'A cube root is the power ' + I(r'\frac{1}{3}') + '. Multiply 9 by ' + I(r'\frac{1}{3}') + ', then take 1 from the power.', dwork(ts, dydx, rewrite=r'9\sqrt[3]{x}', tidy=r'\dfrac{3}{x^{\frac{2}{3}}}'), tidy=dydx + ' = ' + poly(dts(ts))))
     # 14
     ts = [(4, 3), (-3, -1)]
     qs.append(Q(3, 'Differentiate ' + I(r'f(x) = 4x^3 - \dfrac{3}{x}') + '.', terms(dts(ts), lead=I(fdx + ' =')),
-        'Write ' + I(r'\dfrac{3}{x}') + ' as ' + I('3x^{-1}') + '. Take care with the two minus signs in the second term.', dwork(ts, fdx, rewrite=r'4x^3 - \dfrac{3}{x}', tidy=r'12x^2 + \dfrac{3}{x^2}')))
+        'Write ' + I(r'\dfrac{3}{x}') + ' as ' + I('3x^{-1}') + '. Take care with the two minus signs in the second term.', dwork(ts, fdx, rewrite=r'4x^3 - \dfrac{3}{x}', tidy=r'12x^2 + \dfrac{3}{x^2}'), tidy=fdx + ' = ' + poly(dts(ts))))
     # 15
     ts = [(3, 2), (2, 1)]
     d = dts(ts); t0 = 4
@@ -766,7 +771,8 @@ def section(week, qs):
            '        <button class="btn" id="xReset" type="button">Clear</button>',
            '      </div>']
     for i, q in enumerate(qs, 1):
-        out.append('      <div class="xq" data-level="%d">' % q['level'])
+        tidy = ' data-tidy="%s"' % html.escape(q['tidy']) if q.get('tidy') else ''
+        out.append('      <div class="xq" data-level="%d"%s>' % (q['level'], tidy))
         out.append('        <div class="qt"><span class="qn">%d.</span>%s<span class="vchip xl%d">Level %d</span></div>' % (i, q['q'], q['level'], q['level']))
         out.append('        <div class="xans">' + ''.join(part_html(p, i, k) for k, p in enumerate(q['parts'])) + '</div>')
         out.append('        <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button>'

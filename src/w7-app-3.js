@@ -26,7 +26,7 @@
           if(p[1]&&matches(p[1],fadd(n,F(1))))return "Take 1 from the power. Do not add 1.";
           if(p[0]&&matches(p[0],fsub(F(0),d[0])))return "Check the sign of the number in front.";
           return "a is the number in front multiplied by the power. b is the power minus 1.";}}});
-    if(o.tidy)steps.push({title:"Write with a positive power",learn:["\\[ "+mono(d[0],d[1])+" = "+o.tidy+" \\]",P_(o.tidyNote||"A negative power on the top becomes a positive power on the bottom.")],task:{kind:"none"}});
+    if(o.tidy)steps.push({title:"Rewrite as a fraction",learn:["\\[ "+mono(d[0],d[1])+" = "+o.tidy+" \\]",P_(o.tidyNote||"A negative power on the top becomes a positive power on the bottom. Both forms are correct.")],task:{kind:"none"}});
     return {name:o.name,tag:o.tag,q:o.q,steps:steps};
   }
   /* several terms: [[c,n],...] */
@@ -43,7 +43,7 @@
     var tpl="\\( "+o.lhs+" = \\) "+live.map(function(i,k){var p=D[i][1];return "[["+k+"]]"+(p.n===0?"":"\\( "+mono(1,p)+" \\)");}).join(" \\(+\\) ");
     return {name:o.name,tag:o.tag,q:o.q,steps:[
       {title:"Differentiate each term",learn:[P_("Differentiate one term at a time.")].concat(lines),
-       task:{kind:"num",tpl:tpl,ans:live.map(function(i){return D[i][0];}),
+       task:{kind:"num",tpl:tpl,tidy:o.lhs+" = "+polyTex(D),ans:live.map(function(i){return D[i][0];}),
          hint:"Multiply each number in front by its power. Type a minus sign for a negative number.",
          diag:function(p){
            for(var k=0;k<live.length;k++){var i=live[k];
@@ -192,7 +192,7 @@
         if(!any){say(false,"Type an answer first.");return;}
         if(P.some(function(p){return !p;})){say(false,"Fill in every box. Whole numbers, decimals and fractions like 9/7 are all fine.");return;}
         if(all){done[si]=true;var exactNote=t.ans.some(function(a){return a.d!==1&&a.d%2!==0&&a.d%5!==0;})&&P.some(function(p){return p.typedDec;});
-          say(true,exactNote?"Correct value. Write it as the exact fraction in your working.":"Correct.");paint();}
+          say(true,exactNote?"Correct value. Write it as the exact fraction in your working.":"Correct.");if(t.tidy&&!exactNote){fb.innerHTML="Correct. \\( "+t.tidy+" \\)";retex(fb);}paint();}
         else say(false,t.diag(P));
       }
       prac.querySelector("[data-t=check]").addEventListener("click",check);
