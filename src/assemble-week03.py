@@ -66,7 +66,7 @@ end = src.index('  /* ---------------- 1. recap ---------------- */')
 shared = src[start:end]
 
 body = open('w3-body.html', encoding='utf8').read()
-app = open('w3-app.js', encoding='utf8').read()
+app = open('w3-app.js', encoding='utf8').read() + open('xp-app.js', encoding='utf8').read()
 
 head = """<title>Week 3 Determinant Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">

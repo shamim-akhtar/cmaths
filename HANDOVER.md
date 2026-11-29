@@ -159,6 +159,22 @@ any 2×2 or 3×3 system from its `A` and `b`: matrix form, determinant, adjoint 
 cofactors and adjoint), inverse, `X = A⁻¹b` and a check. A system with determinant 0 stops
 after the determinant with a choice question. Every answer is computed, none is typed.
 
+**More practice (station 11)** (`extra-practice.py`, `xp-app.js`). Weeks 1, 2, 3 and 5 end with a
+station called "More practice", after the exit quiz. It has 15 questions at three levels (5 at Level 1,
+6 at Level 2 and 4 at Level 3), added because students asked for more practice questions. Its time
+label is "Own time", so the 0 to 120 minute timings of the lesson are unchanged. The questions for all
+four weeks are in `extra-practice.py`, which computes every answer and writes the working. Running it
+rewrites the block between `<!-- XP:BEGIN` and `<!-- XP:END -->` in `w1-body.html`, `matrix-lab.html`,
+`w3-body.html` and `w5-body.html`. Do not edit that block by hand. `xp-app.js` marks the answers. It
+accepts whole numbers, decimals and fractions such as `-3/10`, opens the hint after the first wrong
+attempt, and offers the full working. The assemble scripts for Weeks 1, 3 and 5 add `xp-app.js` to the
+page, and `extra-practice.py` copies it into `matrix-lab.html` for Week 2. The styles are at the end of
+the style block in `matrix-lab.html`. To add the station to another week, write a `weekN()` function in
+`extra-practice.py`, add the two marker comments before the `<footer>` of the body file, add the
+`#sx` link to the station list, and add `xp-app.js` in the assemble script. Test with
+`node test-extra-practice.js <built file>`. The Week 6 page has no such station yet. Its next build
+will pick up the unused styles, which is harmless.
+
 **MathJax extensions.** Only the extensions inside the tex-svg build work offline.
 `\color`, `\cancel`, `\bbox` and `\enclose` load from the internet and fail, showing
 raw TeX. Use `\boxed` to highlight, as the Limits lab does for the factors that cancel.
@@ -237,6 +253,9 @@ downwards while the \(y\) axis counts upwards.
 **Questions.** Practice and quiz questions must not repeat the tutorial paper or the
 Alert Quiz. Spread the correct answers across the option positions; all six Week 2
 quiz answers were originally the first option, which students would notice.
+
+The More practice questions use their own numbers, listed in `extra-practice.py`. Do not reuse them
+in a test paper.
 
 Matrices already used on the Week 3 page, which later weeks should not reuse as
 fresh examples: the Tutorial 03 questions, the three extra practice questions, the

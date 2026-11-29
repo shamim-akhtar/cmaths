@@ -84,7 +84,7 @@ end = src.index('  /* ---------------- 1. recap ---------------- */')
 shared = src[start:end]
 
 body = open('w5-body.html', encoding='utf8').read()
-app = ''.join(open('w5-app-%d.js' % i, encoding='utf8').read() for i in (1, 2, 3, 4))
+app = ''.join(open('w5-app-%d.js' % i, encoding='utf8').read() for i in (1, 2, 3, 4)) + open('xp-app.js', encoding='utf8').read()
 
 head = """<title>Week 5 Linear Equations Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">

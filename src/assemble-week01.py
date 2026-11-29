@@ -26,7 +26,7 @@ end = src.index('  /* ---------------- 1. recap ---------------- */')
 shared = src[start:end]
 
 body = open('w1-body.html', encoding='utf8').read()
-app = open('w1-app.js', encoding='utf8').read()
+app = open('w1-app.js', encoding='utf8').read() + open('xp-app.js', encoding='utf8').read()
 
 head = """<title>Week 1 Vector Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">

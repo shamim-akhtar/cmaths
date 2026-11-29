@@ -28,6 +28,9 @@ directly. Edit the sources here and rebuild.
 | `build-week06.py` | Turns `limits-lab.html` into the Week 6 offline file. |
 | `test-week06.js` | Headless check for the Week 6 Limits page. |
 | `overflow-week06.js` | The overflow check for Week 6. |
+| `extra-practice.py` | The 15 "More practice" questions for each of Weeks 1, 2, 3 and 5. It computes every answer, writes the working, and rewrites the marked block in the four body files and the Week 2 copy of `xp-app.js`. |
+| `xp-app.js` | Marks the More practice answers. Shared by Weeks 1, 2, 3 and 5. |
+| `test-extra-practice.js` | Headless check for the More practice station in any of the four built files. |
 | `fonts/` | IBM Plex Sans, IBM Plex Mono and Newsreader, latin subset, weights 400 to 600, with their licences (SIL Open Font License). The Limits page embeds these so it needs no internet connection for fonts. |
 | `assemble-week01.py` | Joins the Week 2 style block, the Week 2 shared navigation code, `w1-body.html` and `w1-app.js` into `vector-lab.html`. |
 | `build-week01.py` | Turns `vector-lab.html` into the offline single file. |
@@ -54,6 +57,7 @@ directory.
 
 Run from the directory that holds the source files and the `mj` folder:
 
+    python3 extra-practice.py      # only after changing the More practice questions or xp-app.js
     python3 assemble-week01.py     # writes vector-lab.html
     python3 build-week01.py        # writes the Week 1 offline file
     python3 build-week02.py        # writes the Week 2 offline file

@@ -16,7 +16,7 @@ const results=[];function ok(name,cond,info){results.push((cond?'PASS ':'FAIL ')
   const E=(f,a)=>p.evaluate(f,a);
 
   /* 1. navigation */
-  ok('1 ten stations and a break',await E(()=>document.querySelectorAll('.clock a[href^="#s"]').length===10&&!!document.querySelector('.clock .brk')));
+  ok('1 ten stations, More practice and a break',await E(()=>document.querySelectorAll('.clock a[href^="#s"]').length===11&&!!document.querySelector('.clock .brk')));
   ok('1 Week 4 marked as no lab, Week 5 current, Week 6 Limits linked',await E(()=>{const n=Array.from(document.querySelectorAll('.weeknav .nolab')).map(x=>x.textContent).join('|');const on=document.querySelector('.weeknav a.on');
     return n==='Week 4No lab'&&/week05\//.test(on.href)&&/Week 5/.test(on.textContent)&&Array.from(document.querySelectorAll('.weeknav a')).some(a=>/week06\//.test(a.href)&&/Limits/.test(a.textContent));}));
   const walk=[];for(let i=0;i<10;i++){walk.push(await E(()=>Array.from(document.querySelectorAll('section.station')).filter(s=>!s.hidden).map(s=>s.id).join()));await p.keyboard.press('ArrowRight');await p.waitForTimeout(150);}

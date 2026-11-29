@@ -28,6 +28,7 @@ This lab supports Tutorial 01. It covers vectors, vector operations and their ap
 | 08 | Vectors in 3D | Explore vectors with three components. |
 | 09 | Practice questions | Answer questions and check the solutions. |
 | 10 | Exit quiz | Complete six questions to check your understanding. |
+| 11 | More practice | Answer 15 extra questions at three levels of difficulty in your own time, with hints and full working. |
 
 ## Week 2: Matrices and Matrix Operations
 
@@ -47,6 +48,7 @@ This lab supports Tutorial 02. It covers matrices, matrix operations and their a
 | 08 | Using matrices to transform objects | Explore how matrices are used to resize, rotate and move objects. |
 | 09 | Transpose and inverse | Explore the transpose and inverse of a matrix. |
 | 10 | Exit quiz | Complete six questions to check your understanding. |
+| 11 | More practice | Answer 15 extra questions at three levels of difficulty in your own time, with hints and full working. |
 
 ## Week 3: Determinants and Inverses
 
@@ -66,6 +68,7 @@ This lab supports Tutorial 03. It covers the transpose, determinants, the adjoin
 | 08 | Tutorial questions | Work through the Tutorial 03 questions and three extra questions stage by stage, with hints and working on request. |
 | 09 | Undoing a transformation | See how a game engine uses the inverse to go from screen coordinates back to a sprite, and why a flattened sprite cannot be recovered. |
 | 10 | Exit quiz | Complete six questions to check your understanding. |
+| 11 | More practice | Answer 15 extra questions at three levels of difficulty in your own time, with hints and full working. |
 
 ## Week 5: Linear Equations
 
@@ -85,6 +88,7 @@ This lab supports Tutorial 04. It covers systems of linear equations and how to 
 | 08 | Tutorial questions | Work through Tutorial Q1 to Q3 and three extra questions in Learn or Practice mode. |
 | 09 | Linear systems in computing | Predict a song rating from a listener's preferences, and work out coffee sales. |
 | 10 | Exit quiz | Answer six questions chosen from a small bank, and retake with a new set. |
+| 11 | More practice | Answer 15 extra questions at three levels of difficulty in your own time, with hints and full working. |
 
 ## Week 6: Limits
 
