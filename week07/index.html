@@ -478,7 +478,7 @@ details.more[open] summary{margin-bottom:4px}
     <a href="#s1"><span class="t">0&ndash;10</span><span class="n">Limits recall</span></a>
     <a href="#s2"><span class="t">10&ndash;17</span><span class="n">Gradient of a line</span></a>
     <a href="#s3"><span class="t">17&ndash;25</span><span class="n">From secant to tangent</span></a>
-    <a href="#s4"><span class="t">25&ndash;40</span><span class="n">Derivative from a limit</span></a>
+    <a href="#s4"><span class="t">25&ndash;40</span><span class="n">First principles</span></a>
     <a href="#s5"><span class="t">40&ndash;55</span><span class="n">Power &amp; constant rules</span></a>
     <span class="brk"><span class="t">55&ndash;65</span><span class="n">Break</span></span>
     <a href="#s6"><span class="t">65&ndash;80</span><span class="n">Multiple, sum &amp; difference</span></a>
@@ -602,9 +602,9 @@ details.more[open] summary{margin-bottom:4px}
     </div>
 
     <div class="panel">
-      <h3>A straight line has a constant gradient. A curve does not.</h3>
-      <p class="prose" style="font-size:.95rem">On a straight line, the gradient is the same between any two points. The gradient of a
-        curve can change from point to point. The next station shows how to find the gradient of a curve at
+      <h3>The gradient of a curve can change from point to point</h3>
+      <p class="prose" style="font-size:.95rem">On a straight line, the gradient is the same between any two points. On a curve, it is
+        not. The next station shows how to find the gradient of a curve at
         one point.</p>
     </div>
   </section>
@@ -678,8 +678,8 @@ details.more[open] summary{margin-bottom:4px}
 
   <!-- ============ 4 ============ -->
   <section class="station" id="s4">
-    <div class="station-head"><span class="num">04</span><h2>Finding a derivative with a limit</h2><span class="eyebrow">25&ndash;40 min</span></div>
-    <p class="lede">Station 03 found the gradient at one point. The same idea, written with \(x\), gives the gradient at every point.</p>
+    <div class="station-head"><span class="num">04</span><h2>Finding a derivative from first principles</h2><span class="eyebrow">25&ndash;40 min</span></div>
+    <p class="lede">Station 03 found the gradient at one point. The same idea, written with \(x\), gives the gradient at every point. Finding a derivative using the definition of a limit is called differentiation from <b>first principles</b>.</p>
 
     <div class="panel">
       <h3>The definition</h3>
@@ -809,7 +809,7 @@ details.more[open] summary{margin-bottom:4px}
           <button class="btn vwork" type="button">Working</button>
           <span class="vfb"></span>
         </div>
-        <div class="why vsol" hidden>\(\dfrac{1}{x^5} = x^{-5}\). Moving a power from the bottom to the top changes its sign.</div>
+        <div class="why vsol" hidden>\(\dfrac{1}{x^5} = x^{-5}\). Moving a power from the denominator to the numerator changes the sign of its exponent.</div>
       </div>
       <div class="vq" data-ans="1/4">
         <div class="qt"><span class="qn">2.</span>Write \(\sqrt[4]{x}\) as a power of \(x\). Type the power as a fraction.</div>
@@ -858,7 +858,7 @@ details.more[open] summary{margin-bottom:4px}
           <button class="btn vwork" type="button">Working</button>
           <span class="vfb"></span>
         </div>
-        <div class="why vsol" hidden>\(\dfrac{1}{x^3} = x^{-3}\). Then \(f'(x) = -3x^{-3-1} = -3x^{-4} = -\dfrac{3}{x^4}\).</div>
+        <div class="why vsol" hidden>\(\dfrac{1}{x^3} = x^{-3}\). Then \(f'(x) = -3x^{-3-1} = -3x^{-4} = -\dfrac{3}{x^4}\), for \(x \ne 0\).</div>
       </div>
       <div class="score vscore" style="margin-top:14px">0 of 3 correct</div>
     </div>
@@ -964,7 +964,7 @@ details.more[open] summary{margin-bottom:4px}
     <div class="panel">
       <h3>The method</h3>
       <ol class="steps" style="margin-top:8px">
-        <li>Rewrite every root and every fraction as a power of \(x\).</li>
+        <li>Rewrite roots and fractions involving powers of \(x\) using the laws of indices, where possible.</li>
         <li>Differentiate one term at a time. Multiply the number in front by the power, then take 1 from the power.</li>
         <li>A constant term gives 0.</li>
         <li>Rewrite negative powers as fractions if required. Both forms are correct. For example, \(-3x^{-4} = -\dfrac{3}{x^4}\).</li>
@@ -1033,7 +1033,7 @@ details.more[open] summary{margin-bottom:4px}
                 <tr><td>6</td><td>6</td><td style="font-family:var(--body)">Move left</td></tr>
               </tbody>
             </table></div>
-            <p class="prose" style="font-size:.88rem;margin-top:8px">A negative gradient means move right. A positive gradient means move left. At the lowest point the gradient is 0, so \(w\) stops moving.</p>
+            <p class="prose" style="font-size:.88rem;margin-top:8px">A negative gradient means move right. A positive gradient means move left. In this example, the gradient is zero at the lowest point, so no further adjustment to \(w\) is needed.</p>
             <div class="cq"><p class="cql">At \(w = 0\) the gradient is negative. Which way should \(w\) move to reduce the loss?</p>
               <div class="opts" id="gdQ"></div><p class="why" id="gdQs" hidden></p></div>
           </div>
@@ -1156,42 +1156,42 @@ details.more[open] summary{margin-bottom:4px}
         <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-4" data-tol="0.0006" aria-label="Question 9 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-5" data-tol="0.0006" aria-label="Question 9 answer, power of term 1"></span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
         <div class="why xhint" hidden>\(\dfrac{1}{x^4} = x^{-4}\). Bring \(-4\) down, then take 1 from the power.</div>
-        <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ \dfrac{1}{x^4} = x^{-4} \]</div><p class="xnote">\(x^{-4}\) gives \((-4)x^{-4 - 1} = -4x^{-5}\).</p><div class="xline">\[ \dfrac{dy}{dx} = -4x^{-5} = -\dfrac{4}{x^5} \]</div></div>
+        <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ \dfrac{1}{x^4} = x^{-4} \]</div><p class="xnote">\(x^{-4}\) gives \((-4)x^{-4 - 1} = -4x^{-5}\).</p><div class="xline">\[ \dfrac{dy}{dx} = -4x^{-5} = -\dfrac{4}{x^5} \]</div><p class="xnote">This derivative is valid for \(x \ne 0\).</p></div>
       </div>
       <div class="xq" data-level="2" data-tidy="\dfrac{dy}{dx} = \frac{1}{2}x^{-\frac{1}{2}}">
         <div class="qt"><span class="qn">10.</span>Differentiate \(y = \sqrt{x}\). Type the fractions as 1/2 and so on.<span class="vchip xl2">Level 2</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="1/2" data-tol="0.0006" aria-label="Question 10 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-1/2" data-tol="0.0006" aria-label="Question 10 answer, power of term 1"></span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
         <div class="why xhint" hidden>A square root is the power \(\frac{1}{2}\). Then \(\frac{1}{2} - 1 = -\frac{1}{2}\).</div>
-        <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ \sqrt{x} = x^{\frac{1}{2}} \]</div><p class="xnote">\(x^{\frac{1}{2}}\) gives \(\frac{1}{2}x^{\frac{1}{2} - 1} = \frac{1}{2}x^{-\frac{1}{2}}\).</p><div class="xline">\[ \dfrac{dy}{dx} = \frac{1}{2}x^{-\frac{1}{2}} = \dfrac{1}{2\sqrt{x}} \]</div></div>
+        <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ \sqrt{x} = x^{\frac{1}{2}} \]</div><p class="xnote">\(x^{\frac{1}{2}}\) gives \(\frac{1}{2}x^{\frac{1}{2} - 1} = \frac{1}{2}x^{-\frac{1}{2}}\).</p><div class="xline">\[ \dfrac{dy}{dx} = \frac{1}{2}x^{-\frac{1}{2}} = \dfrac{1}{2\sqrt{x}} \]</div><p class="xnote">This derivative is valid for \(x &gt; 0\).</p></div>
       </div>
       <div class="xq" data-level="2">
-        <div class="qt"><span class="qn">11.</span>Find the gradient of the curve \(y = x^{3} - 2x\) at the point where \(x = 2\).<span class="vchip xl2">Level 2</span></div>
-        <div class="xans"><div class="xpart"><label class="xlab"><span>Gradient =</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="10" data-tol="0.011" aria-label="Question 11 answer, box 1"></label></div></div>
-        <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
-        <div class="why xhint" hidden>Differentiate first. Then put \(x = 2\) into \(\dfrac{dy}{dx}\).</div>
-        <div class="why xsol" hidden><p class="xnote">\(x^{3}\) gives \(3x^{3 - 1} = 3x^{2}\).</p><p class="xnote">\(-2x\) gives \(-2\).</p><div class="xline">\[ \dfrac{dy}{dx} = 3x^{2} - 2 \]</div><div class="xline">\[ \text{At } x = 2:\quad \dfrac{dy}{dx} = 3(2)^2 - 2 = 10 \]</div></div>
-      </div>
-      <div class="xq" data-level="3">
-        <div class="qt"><span class="qn">12.</span>Two functions have the same derivative. Must they be the same function?<span class="vchip xl3">Level 3</span></div>
+        <div class="qt"><span class="qn">11.</span>Two functions have the same derivative. Must they be the same function?<span class="vchip xl2">Level 2</span></div>
         <div class="xans"><div class="xpart xchoice"><button class="btn xopt" type="button" aria-pressed="false">Yes, always</button><button class="btn xopt" type="button" aria-pressed="false" data-right="1">No, they can differ by a constant</button><button class="btn xopt" type="button" aria-pressed="false">No, they can differ by a multiple of \(x\)</button></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
         <div class="why xhint" hidden>Differentiate \(x^2 + 1\) and \(x^2 + 5\). Compare the two answers.</div>
-        <div class="why xsol" hidden><p class="xnote">\(x^2 + 1\) and \(x^2 + 5\) are different functions, but both have the derivative \(2x\), because a constant gives 0.</p><p class="xnote">So two functions with the same derivative can differ by a constant. Their graphs have the same shape. One is the other moved up or down.</p></div>
+        <div class="why xsol" hidden><p class="xnote">\(x^2 + 1\) and \(x^2 + 5\) are different functions, but both have the derivative \(2x\), because a constant gives 0.</p><p class="xnote">So two functions with the same derivative can differ by a constant. The graphs of these two functions have the same shape. The graph of \(x^2 + 5\) is the graph of \(x^2 + 1\) moved up by 4.</p></div>
+      </div>
+      <div class="xq" data-level="3">
+        <div class="qt"><span class="qn">12.</span>Find the gradient of the curve \(y = x^{3} - 2x\) at the point where \(x = 2\).<span class="vchip xl3">Level 3</span></div>
+        <div class="xans"><div class="xpart"><label class="xlab"><span>Gradient =</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="10" data-tol="0.011" aria-label="Question 12 answer, box 1"></label></div></div>
+        <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
+        <div class="why xhint" hidden>Differentiate first. Then put \(x = 2\) into \(\dfrac{dy}{dx}\).</div>
+        <div class="why xsol" hidden><p class="xnote">\(x^{3}\) gives \(3x^{3 - 1} = 3x^{2}\).</p><p class="xnote">\(-2x\) gives \(-2\).</p><div class="xline">\[ \dfrac{dy}{dx} = 3x^{2} - 2 \]</div><div class="xline">\[ \text{At } x = 2:\quad \dfrac{dy}{dx} = 3(2)^2 - 2 = 10 \]</div></div>
       </div>
       <div class="xq" data-level="3" data-tidy="\dfrac{dy}{dx} = 3x^{-\frac{2}{3}}">
         <div class="qt"><span class="qn">13.</span>Differentiate \(y = 9\sqrt[3]{x}\). Type the power as a fraction.<span class="vchip xl3">Level 3</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(\dfrac{dy}{dx} =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="3" data-tol="0.0006" aria-label="Question 13 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-2/3" data-tol="0.0006" aria-label="Question 13 answer, power of term 1"></span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
         <div class="why xhint" hidden>A cube root is the power \(\frac{1}{3}\). Multiply 9 by \(\frac{1}{3}\), then take 1 from the power.</div>
-        <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ 9\sqrt[3]{x} = 9x^{\frac{1}{3}} \]</div><p class="xnote">\(9x^{\frac{1}{3}}\) gives \(9 \times \frac{1}{3}x^{\frac{1}{3} - 1} = 3x^{-\frac{2}{3}}\).</p><div class="xline">\[ \dfrac{dy}{dx} = 3x^{-\frac{2}{3}} = \dfrac{3}{x^{\frac{2}{3}}} \]</div></div>
+        <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ 9\sqrt[3]{x} = 9x^{\frac{1}{3}} \]</div><p class="xnote">\(9x^{\frac{1}{3}}\) gives \(9 \times \frac{1}{3}x^{\frac{1}{3} - 1} = 3x^{-\frac{2}{3}}\).</p><div class="xline">\[ \dfrac{dy}{dx} = 3x^{-\frac{2}{3}} = \dfrac{3}{x^{\frac{2}{3}}} \]</div><p class="xnote">This derivative is valid for \(x \ne 0\).</p></div>
       </div>
       <div class="xq" data-level="3" data-tidy="f&#x27;(x) = 12x^{2} + 3x^{-2}">
         <div class="qt"><span class="qn">14.</span>Differentiate \(f(x) = 4x^3 - \dfrac{3}{x}\).<span class="vchip xl3">Level 3</span></div>
         <div class="xans"><div class="xpart"><span class="xlead">\(f'(x) =\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="12" data-tol="0.0006" aria-label="Question 14 answer, number in front of term 1"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="2" data-tol="0.0006" aria-label="Question 14 answer, power of term 1"></span><span class="xv">\(+\)</span><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="3" data-tol="0.0006" aria-label="Question 14 answer, number in front of term 2"><span class="xv">\(x\)</span><span class="pw"><input type="text" inputmode="text" autocomplete="off" class="xin" data-ans="-2" data-tol="0.0006" aria-label="Question 14 answer, power of term 2"></span></div></div>
         <div class="vrow"><button class="btn primary xcheck" type="button">Check</button><button class="btn xhintb" type="button">Hint</button><button class="btn xwork" type="button">Working</button><span class="vfb xfb" role="status"></span></div>
         <div class="why xhint" hidden>Write \(\dfrac{3}{x}\) as \(3x^{-1}\). Take care with the two minus signs in the second term.</div>
-        <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ 4x^3 - \dfrac{3}{x} = 4x^{3} - 3x^{-1} \]</div><p class="xnote">\(4x^{3}\) gives \(4 \times 3x^{3 - 1} = 12x^{2}\).</p><p class="xnote">\(-3x^{-1}\) gives \(-3 \times (-1)x^{-1 - 1} = 3x^{-2}\).</p><div class="xline">\[ f'(x) = 12x^{2} + 3x^{-2} = 12x^2 + \dfrac{3}{x^2} \]</div></div>
+        <div class="why xsol" hidden><p class="xnote">Rewrite as a power of \(x\) first.</p><div class="xline">\[ 4x^3 - \dfrac{3}{x} = 4x^{3} - 3x^{-1} \]</div><p class="xnote">\(4x^{3}\) gives \(4 \times 3x^{3 - 1} = 12x^{2}\).</p><p class="xnote">\(-3x^{-1}\) gives \(-3 \times (-1)x^{-1 - 1} = 3x^{-2}\).</p><div class="xline">\[ f'(x) = 12x^{2} + 3x^{-2} = 12x^2 + \dfrac{3}{x^2} \]</div><p class="xnote">This derivative is valid for \(x \ne 0\).</p></div>
       </div>
       <div class="xq" data-level="3">
         <div class="qt"><span class="qn">15.</span>A character in a game moves \(s = 3t^2 + 2t\) metres in \(t\) seconds. Its speed is \(\dfrac{ds}{dt}\). Find the speed at \(t = 4\) seconds.<span class="vchip xl3">Level 3</span></div>
@@ -2093,7 +2093,7 @@ window.MathJax={
           if(p[1]&&matches(p[1],fadd(n,F(1))))return "Take 1 from the power. Do not add 1.";
           if(p[0]&&matches(p[0],fsub(F(0),d[0])))return "Check the sign of the number in front.";
           return "a is the number in front multiplied by the power. b is the power minus 1.";}}});
-    if(o.tidy)steps.push({title:"Rewrite as a fraction",learn:["\\[ "+mono(d[0],d[1])+" = "+o.tidy+" \\]",P_(o.tidyNote||"A negative power on the top becomes a positive power on the bottom. Both forms are correct.")],task:{kind:"none"}});
+    if(o.tidy)steps.push({title:"Rewrite as a fraction",learn:["\\[ "+mono(d[0],d[1])+" = "+o.tidy+" \\]",P_(o.tidyNote||"A negative power on the top becomes a positive power on the bottom. Both forms are correct.")].concat(o.dom?[P_("This derivative is valid for \\("+o.dom+"\\).")]:[]),task:{kind:"none"}});
     return {name:o.name,tag:o.tag,q:o.q,steps:steps};
   }
   /* several terms: [[c,n],...] */
@@ -2125,7 +2125,7 @@ window.MathJax={
   function termWords(t){var c=t[0],n=t[1];return (c.d===1?(c.n===1?"":c.n===-1?"\u2212":neat(c.n)):neat(c.n)+"/"+c.d+" ")+"x"+(n.n===1&&n.d===1?"":" to the power "+(n.d===1?neat(n.n):neat(n.n)+"/"+n.d));}
 
   var PROBS={
-    d1:{name:"Example: the derivative of x\u00b2",tag:"From the limit",q:"Use the definition to find the derivative of \\( f(x) = x^2 \\).",
+    d1:{name:"Example: the derivative of x\u00b2",tag:"First principles",q:"Use the definition to find the derivative of \\( f(x) = x^2 \\).",
       steps:[
         {title:"Write the limit",learn:[P_("Replace \\(f(x + h)\\) with \\((x + h)^2\\) and \\(f(x)\\) with \\(x^2\\)."),"\\[ f'(x) = \\lim_{h \\to 0} \\frac{(x + h)^2 - x^2}{h} \\]"],
          task:{kind:"choice",ask:"For \\(f(x) = x^2\\), what is \\(f(x + h)\\)?",opts:[
@@ -2143,7 +2143,7 @@ window.MathJax={
         {title:"Let h get close to 0",learn:["\\[ f'(x) = 2x + 0 = 2x \\]",P_("The derivative of \\(x^2\\) is \\(2x\\).")],
          task:{kind:"num",tpl:"As \\(h \\to 0\\), \\(2x + h\\) gets close to [[0]]\\( x \\)",ans:[F(2)],hint:"Put h = 0 into 2x + h.",diag:function(){return "Put h = 0 into 2x + h. What is left?";}}}
       ]},
-    d2:{name:"Your turn: the derivative of 5x",tag:"From the limit",q:"Use the definition to find the derivative of \\( f(x) = 5x \\).",
+    d2:{name:"Your turn: the derivative of 5x",tag:"First principles",q:"Use the definition to find the derivative of \\( f(x) = 5x \\).",
       steps:[
         {title:"Write the limit",learn:[P_("\\(f(x + h) = 5(x + h)\\)."),"\\[ f'(x) = \\lim_{h \\to 0} \\frac{5(x + h) - 5x}{h} \\]"],
          task:{kind:"choice",ask:"For \\(f(x) = 5x\\), what is \\(f(x + h)\\)?",opts:[
@@ -2156,24 +2156,24 @@ window.MathJax={
          task:{kind:"num",tpl:"\\( f'(x) = \\) [[0]]",ans:[F(5)],hint:"5h divided by h.",diag:function(p){return isValue(p[0],0)?"The h cancels and leaves 5. There is no h left to make it 0.":"5h \u00f7 h = 5.";}}}
       ]},
     g1:manyTerms({name:"Example A",tag:"Polynomial",q:"Differentiate \\( y = 3x^4 - 2x^2 + 7x - 5 \\).",lhs:"\\dfrac{dy}{dx}",terms:[[3,4],[-2,2],[7,1],[-5,0]]}),
-    g2:oneTerm({name:"Example B",tag:"Rational",q:"Differentiate \\( y = \\dfrac{6}{x^3} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{6}{x^3}",c:6,n:-3,
+    g2:oneTerm({dom:"x \\ne 0",name:"Example B",tag:"Rational",q:"Differentiate \\( y = \\dfrac{6}{x^3} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{6}{x^3}",c:6,n:-3,
       note:"\\(\\dfrac{1}{x^3} = x^{-3}\\), and the 6 stays in front.",hint:"A power on the bottom becomes a negative power on the top.",tidy:"-\\dfrac{18}{x^4}"}),
-    g3:oneTerm({name:"Example C",tag:"Root",q:"Differentiate \\( y = 8\\sqrt{x} \\).",lhs:"\\dfrac{dy}{dx}",from:"8\\sqrt{x}",c:8,n:F(1,2),
+    g3:oneTerm({dom:"x > 0",name:"Example C",tag:"Root",q:"Differentiate \\( y = 8\\sqrt{x} \\).",lhs:"\\dfrac{dy}{dx}",from:"8\\sqrt{x}",c:8,n:F(1,2),
       note:"A square root is the power \\(\\frac{1}{2}\\).",hint:"The square root of x is x to the power 1/2. Type it as 1/2.",tidy:"\\dfrac{4}{\\sqrt{x}}",tidyNote:"\\(x^{-\\frac{1}{2}} = \\dfrac{1}{x^{\\frac{1}{2}}} = \\dfrac{1}{\\sqrt{x}}\\)."}),
-    q1a:oneTerm({name:"Question 1(a)",tag:"Root",q:"Find the derivative of \\( \\dfrac{5}{2}\\sqrt{x} \\) with respect to \\(x\\).",lhs:"\\dfrac{d}{dx}\\left(\\dfrac{5}{2}x^{\\frac{1}{2}}\\right)",from:"\\dfrac{5}{2}\\sqrt{x}",c:F(5,2),n:F(1,2),
+    q1a:oneTerm({dom:"x > 0",name:"Question 1(a)",tag:"Root",q:"Find the derivative of \\( \\dfrac{5}{2}\\sqrt{x} \\) with respect to \\(x\\).",lhs:"\\dfrac{d}{dx}\\left(\\dfrac{5}{2}x^{\\frac{1}{2}}\\right)",from:"\\dfrac{5}{2}\\sqrt{x}",c:F(5,2),n:F(1,2),
       note:"A square root is the power \\(\\frac{1}{2}\\). The \\(\\frac{5}{2}\\) stays in front.",hint:"The square root of x is x to the power 1/2.",tidy:"\\dfrac{5}{4\\sqrt{x}}",tidyNote:"\\(x^{-\\frac{1}{2}} = \\dfrac{1}{\\sqrt{x}}\\)."}),
-    q1b:oneTerm({name:"Question 1(b)",tag:"Root",q:"Find the derivative of \\( y = \\dfrac{4}{\\sqrt[3]{x}} \\) with respect to \\(x\\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{4}{\\sqrt[3]{x}}",c:4,n:F(-1,3),
+    q1b:oneTerm({dom:"x \\ne 0",name:"Question 1(b)",tag:"Root",q:"Find the derivative of \\( y = \\dfrac{4}{\\sqrt[3]{x}} \\) with respect to \\(x\\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{4}{\\sqrt[3]{x}}",c:4,n:F(-1,3),
       note:"\\(\\sqrt[3]{x} = x^{\\frac{1}{3}}\\). It is on the bottom, so the power becomes \\(-\\frac{1}{3}\\).",hint:"The cube root is the power 1/3. On the bottom of a fraction, the power is negative.",tidy:"-\\dfrac{4}{3x^{\\frac{4}{3}}}"}),
     q2:manyTerms({name:"Question 2",tag:"Polynomial",q:"Differentiate \\( f(x) = 2x^3 + 5x^2 - x + 4 \\).",lhs:"f'(x)",terms:[[2,3],[5,2],[-1,1],[4,0]]}),
     q3:manyTerms({name:"Question 3",tag:"Polynomial",q:"Differentiate \\( y = 4x^5 - 3x^2 + 9 \\).",lhs:"\\dfrac{dy}{dx}",terms:[[4,5],[-3,2],[9,0]]}),
     q4:manyTerms({name:"Question 4",tag:"Polynomial",q:"Differentiate \\( f(x) = 7x^4 + 2x^3 - 5x + 1 \\).",lhs:"f'(x)",terms:[[7,4],[2,3],[-5,1],[1,0]]}),
     q5:manyTerms({name:"Question 5",tag:"Polynomial",q:"Differentiate \\( 2x^3 + x^2 \\).",lhs:"\\dfrac{d}{dx}\\left(2x^3 + x^2\\right)",terms:[[2,3],[1,2]]}),
-    q6a:oneTerm({name:"Question 6(a)",tag:"Rational",q:"Differentiate \\( \\dfrac{1}{x^2} \\).",lhs:"\\dfrac{d}{dx}\\left(x^{-2}\\right)",from:"\\dfrac{1}{x^2}",c:1,n:-2,
+    q6a:oneTerm({dom:"x \\ne 0",name:"Question 6(a)",tag:"Rational",q:"Differentiate \\( \\dfrac{1}{x^2} \\).",lhs:"\\dfrac{d}{dx}\\left(x^{-2}\\right)",from:"\\dfrac{1}{x^2}",c:1,n:-2,
       note:"A power on the bottom becomes a negative power on the top.",hint:"1 over x squared is x to the power \u22122.",tidy:"-\\dfrac{2}{x^3}"}),
-    q6b:oneTerm({name:"Question 6(b)",tag:"Rational",q:"Differentiate \\( y = \\dfrac{5}{x^4} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{5}{x^4}",c:5,n:-4,
+    q6b:oneTerm({dom:"x \\ne 0",name:"Question 6(b)",tag:"Rational",q:"Differentiate \\( y = \\dfrac{5}{x^4} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{5}{x^4}",c:5,n:-4,
       note:"\\(\\dfrac{1}{x^4} = x^{-4}\\), and the 5 stays in front.",hint:"A power on the bottom becomes a negative power on the top.",tidy:"-\\dfrac{20}{x^5}"}),
     e1:manyTerms({name:"Extra 1",tag:"Extra practice",q:"Differentiate \\( y = x^6 - 4x^3 + 2x \\).",lhs:"\\dfrac{dy}{dx}",terms:[[1,6],[-4,3],[2,1]]}),
-    e2:oneTerm({name:"Extra 2",tag:"Extra practice",q:"Differentiate \\( y = \\dfrac{2}{x^5} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{2}{x^5}",c:2,n:-5,
+    e2:oneTerm({dom:"x \\ne 0",name:"Extra 2",tag:"Extra practice",q:"Differentiate \\( y = \\dfrac{2}{x^5} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{2}{x^5}",c:2,n:-5,
       note:"\\(\\dfrac{1}{x^5} = x^{-5}\\), and the 2 stays in front.",hint:"A power on the bottom becomes a negative power on the top.",tidy:"-\\dfrac{10}{x^6}"}),
     e3:manyTerms({name:"Extra 3",tag:"Extra practice",q:"Differentiate \\( f(x) = \\dfrac{1}{3}x^3 - \\dfrac{1}{2}x^2 + x \\).",lhs:"f'(x)",terms:[[F(1,3),3],[F(-1,2),2],[1,1]]})
   };

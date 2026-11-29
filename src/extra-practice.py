@@ -617,7 +617,7 @@ def dts(ts):
 def live(ts):
     return [(c, p) for c, p in ts if c != 0]
 
-def dwork(ts, lhs, rewrite=None, tidy=None):
+def dwork(ts, lhs, rewrite=None, tidy=None, dom=None):
     out = ''
     if rewrite:
         out += P('Rewrite as a power of ' + I('x') + ' first.') + D(rewrite + ' = ' + poly(ts))
@@ -632,6 +632,8 @@ def dwork(ts, lhs, rewrite=None, tidy=None):
             how = ('' if c == 1 else n(c) + r' \times ') + b(p) + 'x^{%s - 1}' % n(p)
             out += P(I(mono(c, p)) + ' gives ' + I(how + ' = ' + mono(dc, dp)) + '.')
     out += D(lhs + ' = ' + poly(dts(ts)) + ((' = ' + tidy) if tidy else ''))
+    if dom:
+        out += P('This derivative is valid for ' + I(dom) + '.')
     return out
 
 def week7():
@@ -674,33 +676,33 @@ def week7():
     # 9
     ts = [(1, -4)]
     qs.append(Q(2, 'Differentiate ' + I(r'y = \dfrac{1}{x^4}') + '. Rewrite it as a power first.', terms(dts(ts), lead=I(dydx + ' =')),
-        I(r'\dfrac{1}{x^4} = x^{-4}') + '. Bring ' + I('-4') + ' down, then take 1 from the power.', dwork(ts, dydx, rewrite=r'\dfrac{1}{x^4}', tidy=r'-\dfrac{4}{x^5}'), tidy=dydx + ' = ' + poly(dts(ts))))
+        I(r'\dfrac{1}{x^4} = x^{-4}') + '. Bring ' + I('-4') + ' down, then take 1 from the power.', dwork(ts, dydx, rewrite=r'\dfrac{1}{x^4}', tidy=r'-\dfrac{4}{x^5}', dom=r'x \ne 0'), tidy=dydx + ' = ' + poly(dts(ts))))
     # 10
     ts = [(1, Fr(1, 2))]
     qs.append(Q(2, 'Differentiate ' + I(r'y = \sqrt{x}') + '. Type the fractions as 1/2 and so on.', terms(dts(ts), lead=I(dydx + ' =')),
-        'A square root is the power ' + I(r'\frac{1}{2}') + '. Then ' + I(r'\frac{1}{2} - 1 = -\frac{1}{2}') + '.', dwork(ts, dydx, rewrite=r'\sqrt{x}', tidy=r'\dfrac{1}{2\sqrt{x}}'), tidy=dydx + ' = ' + poly(dts(ts))))
+        'A square root is the power ' + I(r'\frac{1}{2}') + '. Then ' + I(r'\frac{1}{2} - 1 = -\frac{1}{2}') + '.', dwork(ts, dydx, rewrite=r'\sqrt{x}', tidy=r'\dfrac{1}{2\sqrt{x}}', dom='x > 0'), tidy=dydx + ' = ' + poly(dts(ts))))
     # 11
-    ts = [(1, 3), (-2, 1)]
-    d = dts(ts); x0 = 2
-    g = sum(c * Fr(x0) ** int(p) for c, p in d)
-    qs.append(Q(2, 'Find the gradient of the curve ' + I('y = ' + poly(ts)) + ' at the point where ' + I('x = %d' % x0) + '.', nums([g], labels=['Gradient =']),
-        'Differentiate first. Then put ' + I('x = %d' % x0) + ' into ' + I(dydx) + '.',
-        dwork(ts, dydx) + D(r'\text{At } x = %d:\quad %s = 3(%d)^2 - 2 = %s' % (x0, dydx, x0, n(g)))))
-    assert g == 3 * x0 ** 2 - 2
-    # 12
-    qs.append(Q(3, 'Two functions have the same derivative. Must they be the same function?',
+    qs.append(Q(2, 'Two functions have the same derivative. Must they be the same function?',
         choice(['Yes, always', 'No, they can differ by a constant', 'No, they can differ by a multiple of ' + I('x')], 1),
         'Differentiate ' + I('x^2 + 1') + ' and ' + I('x^2 + 5') + '. Compare the two answers.',
         P(I('x^2 + 1') + ' and ' + I('x^2 + 5') + ' are different functions, but both have the derivative ' + I('2x') + ', because a constant gives 0.')
-        + P('So two functions with the same derivative can differ by a constant. Their graphs have the same shape. One is the other moved up or down.')))
+        + P('So two functions with the same derivative can differ by a constant. The graphs of these two functions have the same shape. The graph of ' + I('x^2 + 5') + ' is the graph of ' + I('x^2 + 1') + ' moved up by 4.')))
+    # 12
+    ts = [(1, 3), (-2, 1)]
+    d = dts(ts); x0 = 2
+    g = sum(c * Fr(x0) ** int(p) for c, p in d)
+    qs.append(Q(3, 'Find the gradient of the curve ' + I('y = ' + poly(ts)) + ' at the point where ' + I('x = %d' % x0) + '.', nums([g], labels=['Gradient =']),
+        'Differentiate first. Then put ' + I('x = %d' % x0) + ' into ' + I(dydx) + '.',
+        dwork(ts, dydx) + D(r'\text{At } x = %d:\quad %s = 3(%d)^2 - 2 = %s' % (x0, dydx, x0, n(g)))))
+    assert g == 3 * x0 ** 2 - 2
     # 13
     ts = [(9, Fr(1, 3))]
     qs.append(Q(3, 'Differentiate ' + I(r'y = 9\sqrt[3]{x}') + '. Type the power as a fraction.', terms(dts(ts), lead=I(dydx + ' =')),
-        'A cube root is the power ' + I(r'\frac{1}{3}') + '. Multiply 9 by ' + I(r'\frac{1}{3}') + ', then take 1 from the power.', dwork(ts, dydx, rewrite=r'9\sqrt[3]{x}', tidy=r'\dfrac{3}{x^{\frac{2}{3}}}'), tidy=dydx + ' = ' + poly(dts(ts))))
+        'A cube root is the power ' + I(r'\frac{1}{3}') + '. Multiply 9 by ' + I(r'\frac{1}{3}') + ', then take 1 from the power.', dwork(ts, dydx, rewrite=r'9\sqrt[3]{x}', tidy=r'\dfrac{3}{x^{\frac{2}{3}}}', dom=r'x \ne 0'), tidy=dydx + ' = ' + poly(dts(ts))))
     # 14
     ts = [(4, 3), (-3, -1)]
     qs.append(Q(3, 'Differentiate ' + I(r'f(x) = 4x^3 - \dfrac{3}{x}') + '.', terms(dts(ts), lead=I(fdx + ' =')),
-        'Write ' + I(r'\dfrac{3}{x}') + ' as ' + I('3x^{-1}') + '. Take care with the two minus signs in the second term.', dwork(ts, fdx, rewrite=r'4x^3 - \dfrac{3}{x}', tidy=r'12x^2 + \dfrac{3}{x^2}'), tidy=fdx + ' = ' + poly(dts(ts))))
+        'Write ' + I(r'\dfrac{3}{x}') + ' as ' + I('3x^{-1}') + '. Take care with the two minus signs in the second term.', dwork(ts, fdx, rewrite=r'4x^3 - \dfrac{3}{x}', tidy=r'12x^2 + \dfrac{3}{x^2}', dom=r'x \ne 0'), tidy=fdx + ' = ' + poly(dts(ts))))
     # 15
     ts = [(3, 2), (2, 1)]
     d = dts(ts); t0 = 4

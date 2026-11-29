@@ -26,7 +26,7 @@
           if(p[1]&&matches(p[1],fadd(n,F(1))))return "Take 1 from the power. Do not add 1.";
           if(p[0]&&matches(p[0],fsub(F(0),d[0])))return "Check the sign of the number in front.";
           return "a is the number in front multiplied by the power. b is the power minus 1.";}}});
-    if(o.tidy)steps.push({title:"Rewrite as a fraction",learn:["\\[ "+mono(d[0],d[1])+" = "+o.tidy+" \\]",P_(o.tidyNote||"A negative power on the top becomes a positive power on the bottom. Both forms are correct.")],task:{kind:"none"}});
+    if(o.tidy)steps.push({title:"Rewrite as a fraction",learn:["\\[ "+mono(d[0],d[1])+" = "+o.tidy+" \\]",P_(o.tidyNote||"A negative power on the top becomes a positive power on the bottom. Both forms are correct.")].concat(o.dom?[P_("This derivative is valid for \\("+o.dom+"\\).")]:[]),task:{kind:"none"}});
     return {name:o.name,tag:o.tag,q:o.q,steps:steps};
   }
   /* several terms: [[c,n],...] */
@@ -58,7 +58,7 @@
   function termWords(t){var c=t[0],n=t[1];return (c.d===1?(c.n===1?"":c.n===-1?"\u2212":neat(c.n)):neat(c.n)+"/"+c.d+" ")+"x"+(n.n===1&&n.d===1?"":" to the power "+(n.d===1?neat(n.n):neat(n.n)+"/"+n.d));}
 
   var PROBS={
-    d1:{name:"Example: the derivative of x\u00b2",tag:"From the limit",q:"Use the definition to find the derivative of \\( f(x) = x^2 \\).",
+    d1:{name:"Example: the derivative of x\u00b2",tag:"First principles",q:"Use the definition to find the derivative of \\( f(x) = x^2 \\).",
       steps:[
         {title:"Write the limit",learn:[P_("Replace \\(f(x + h)\\) with \\((x + h)^2\\) and \\(f(x)\\) with \\(x^2\\)."),"\\[ f'(x) = \\lim_{h \\to 0} \\frac{(x + h)^2 - x^2}{h} \\]"],
          task:{kind:"choice",ask:"For \\(f(x) = x^2\\), what is \\(f(x + h)\\)?",opts:[
@@ -76,7 +76,7 @@
         {title:"Let h get close to 0",learn:["\\[ f'(x) = 2x + 0 = 2x \\]",P_("The derivative of \\(x^2\\) is \\(2x\\).")],
          task:{kind:"num",tpl:"As \\(h \\to 0\\), \\(2x + h\\) gets close to [[0]]\\( x \\)",ans:[F(2)],hint:"Put h = 0 into 2x + h.",diag:function(){return "Put h = 0 into 2x + h. What is left?";}}}
       ]},
-    d2:{name:"Your turn: the derivative of 5x",tag:"From the limit",q:"Use the definition to find the derivative of \\( f(x) = 5x \\).",
+    d2:{name:"Your turn: the derivative of 5x",tag:"First principles",q:"Use the definition to find the derivative of \\( f(x) = 5x \\).",
       steps:[
         {title:"Write the limit",learn:[P_("\\(f(x + h) = 5(x + h)\\)."),"\\[ f'(x) = \\lim_{h \\to 0} \\frac{5(x + h) - 5x}{h} \\]"],
          task:{kind:"choice",ask:"For \\(f(x) = 5x\\), what is \\(f(x + h)\\)?",opts:[
@@ -89,24 +89,24 @@
          task:{kind:"num",tpl:"\\( f'(x) = \\) [[0]]",ans:[F(5)],hint:"5h divided by h.",diag:function(p){return isValue(p[0],0)?"The h cancels and leaves 5. There is no h left to make it 0.":"5h \u00f7 h = 5.";}}}
       ]},
     g1:manyTerms({name:"Example A",tag:"Polynomial",q:"Differentiate \\( y = 3x^4 - 2x^2 + 7x - 5 \\).",lhs:"\\dfrac{dy}{dx}",terms:[[3,4],[-2,2],[7,1],[-5,0]]}),
-    g2:oneTerm({name:"Example B",tag:"Rational",q:"Differentiate \\( y = \\dfrac{6}{x^3} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{6}{x^3}",c:6,n:-3,
+    g2:oneTerm({dom:"x \\ne 0",name:"Example B",tag:"Rational",q:"Differentiate \\( y = \\dfrac{6}{x^3} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{6}{x^3}",c:6,n:-3,
       note:"\\(\\dfrac{1}{x^3} = x^{-3}\\), and the 6 stays in front.",hint:"A power on the bottom becomes a negative power on the top.",tidy:"-\\dfrac{18}{x^4}"}),
-    g3:oneTerm({name:"Example C",tag:"Root",q:"Differentiate \\( y = 8\\sqrt{x} \\).",lhs:"\\dfrac{dy}{dx}",from:"8\\sqrt{x}",c:8,n:F(1,2),
+    g3:oneTerm({dom:"x > 0",name:"Example C",tag:"Root",q:"Differentiate \\( y = 8\\sqrt{x} \\).",lhs:"\\dfrac{dy}{dx}",from:"8\\sqrt{x}",c:8,n:F(1,2),
       note:"A square root is the power \\(\\frac{1}{2}\\).",hint:"The square root of x is x to the power 1/2. Type it as 1/2.",tidy:"\\dfrac{4}{\\sqrt{x}}",tidyNote:"\\(x^{-\\frac{1}{2}} = \\dfrac{1}{x^{\\frac{1}{2}}} = \\dfrac{1}{\\sqrt{x}}\\)."}),
-    q1a:oneTerm({name:"Question 1(a)",tag:"Root",q:"Find the derivative of \\( \\dfrac{5}{2}\\sqrt{x} \\) with respect to \\(x\\).",lhs:"\\dfrac{d}{dx}\\left(\\dfrac{5}{2}x^{\\frac{1}{2}}\\right)",from:"\\dfrac{5}{2}\\sqrt{x}",c:F(5,2),n:F(1,2),
+    q1a:oneTerm({dom:"x > 0",name:"Question 1(a)",tag:"Root",q:"Find the derivative of \\( \\dfrac{5}{2}\\sqrt{x} \\) with respect to \\(x\\).",lhs:"\\dfrac{d}{dx}\\left(\\dfrac{5}{2}x^{\\frac{1}{2}}\\right)",from:"\\dfrac{5}{2}\\sqrt{x}",c:F(5,2),n:F(1,2),
       note:"A square root is the power \\(\\frac{1}{2}\\). The \\(\\frac{5}{2}\\) stays in front.",hint:"The square root of x is x to the power 1/2.",tidy:"\\dfrac{5}{4\\sqrt{x}}",tidyNote:"\\(x^{-\\frac{1}{2}} = \\dfrac{1}{\\sqrt{x}}\\)."}),
-    q1b:oneTerm({name:"Question 1(b)",tag:"Root",q:"Find the derivative of \\( y = \\dfrac{4}{\\sqrt[3]{x}} \\) with respect to \\(x\\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{4}{\\sqrt[3]{x}}",c:4,n:F(-1,3),
+    q1b:oneTerm({dom:"x \\ne 0",name:"Question 1(b)",tag:"Root",q:"Find the derivative of \\( y = \\dfrac{4}{\\sqrt[3]{x}} \\) with respect to \\(x\\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{4}{\\sqrt[3]{x}}",c:4,n:F(-1,3),
       note:"\\(\\sqrt[3]{x} = x^{\\frac{1}{3}}\\). It is on the bottom, so the power becomes \\(-\\frac{1}{3}\\).",hint:"The cube root is the power 1/3. On the bottom of a fraction, the power is negative.",tidy:"-\\dfrac{4}{3x^{\\frac{4}{3}}}"}),
     q2:manyTerms({name:"Question 2",tag:"Polynomial",q:"Differentiate \\( f(x) = 2x^3 + 5x^2 - x + 4 \\).",lhs:"f'(x)",terms:[[2,3],[5,2],[-1,1],[4,0]]}),
     q3:manyTerms({name:"Question 3",tag:"Polynomial",q:"Differentiate \\( y = 4x^5 - 3x^2 + 9 \\).",lhs:"\\dfrac{dy}{dx}",terms:[[4,5],[-3,2],[9,0]]}),
     q4:manyTerms({name:"Question 4",tag:"Polynomial",q:"Differentiate \\( f(x) = 7x^4 + 2x^3 - 5x + 1 \\).",lhs:"f'(x)",terms:[[7,4],[2,3],[-5,1],[1,0]]}),
     q5:manyTerms({name:"Question 5",tag:"Polynomial",q:"Differentiate \\( 2x^3 + x^2 \\).",lhs:"\\dfrac{d}{dx}\\left(2x^3 + x^2\\right)",terms:[[2,3],[1,2]]}),
-    q6a:oneTerm({name:"Question 6(a)",tag:"Rational",q:"Differentiate \\( \\dfrac{1}{x^2} \\).",lhs:"\\dfrac{d}{dx}\\left(x^{-2}\\right)",from:"\\dfrac{1}{x^2}",c:1,n:-2,
+    q6a:oneTerm({dom:"x \\ne 0",name:"Question 6(a)",tag:"Rational",q:"Differentiate \\( \\dfrac{1}{x^2} \\).",lhs:"\\dfrac{d}{dx}\\left(x^{-2}\\right)",from:"\\dfrac{1}{x^2}",c:1,n:-2,
       note:"A power on the bottom becomes a negative power on the top.",hint:"1 over x squared is x to the power \u22122.",tidy:"-\\dfrac{2}{x^3}"}),
-    q6b:oneTerm({name:"Question 6(b)",tag:"Rational",q:"Differentiate \\( y = \\dfrac{5}{x^4} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{5}{x^4}",c:5,n:-4,
+    q6b:oneTerm({dom:"x \\ne 0",name:"Question 6(b)",tag:"Rational",q:"Differentiate \\( y = \\dfrac{5}{x^4} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{5}{x^4}",c:5,n:-4,
       note:"\\(\\dfrac{1}{x^4} = x^{-4}\\), and the 5 stays in front.",hint:"A power on the bottom becomes a negative power on the top.",tidy:"-\\dfrac{20}{x^5}"}),
     e1:manyTerms({name:"Extra 1",tag:"Extra practice",q:"Differentiate \\( y = x^6 - 4x^3 + 2x \\).",lhs:"\\dfrac{dy}{dx}",terms:[[1,6],[-4,3],[2,1]]}),
-    e2:oneTerm({name:"Extra 2",tag:"Extra practice",q:"Differentiate \\( y = \\dfrac{2}{x^5} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{2}{x^5}",c:2,n:-5,
+    e2:oneTerm({dom:"x \\ne 0",name:"Extra 2",tag:"Extra practice",q:"Differentiate \\( y = \\dfrac{2}{x^5} \\).",lhs:"\\dfrac{dy}{dx}",from:"\\dfrac{2}{x^5}",c:2,n:-5,
       note:"\\(\\dfrac{1}{x^5} = x^{-5}\\), and the 2 stays in front.",hint:"A power on the bottom becomes a negative power on the top.",tidy:"-\\dfrac{10}{x^6}"}),
     e3:manyTerms({name:"Extra 3",tag:"Extra practice",q:"Differentiate \\( f(x) = \\dfrac{1}{3}x^3 - \\dfrac{1}{2}x^2 + x \\).",lhs:"f'(x)",terms:[[F(1,3),3],[F(-1,2),2],[1,1]]})
   };
