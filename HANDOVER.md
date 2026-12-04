@@ -16,6 +16,7 @@ School of Informatics & IT.
 | 5 | Tutorial 04 | Linear Equations | https://shamim-akhtar.github.io/cmaths/week05/ |
 | 6 | Tutorial 05 | Limits | https://shamim-akhtar.github.io/cmaths/week06/ |
 | 7 | Tutorial 06 | Introduction to Derivatives | https://shamim-akhtar.github.io/cmaths/week07/ |
+| Mock 1 | Mock Test 1 | Vectors and Matrices (paper and worked solutions) | https://shamim-akhtar.github.io/cmaths/mock01/ |
 
 Week 4 has no lab. The week switcher shows it as a greyed "No lab" label, not a link, so
 there is no broken link. Do not put a lab in `week04` unless one is made for that week.
@@ -314,3 +315,19 @@ the file on disk had not changed at all.
 I usually send the finished page to a reviewer and pass their comments back. Expect
 two or three rounds, mostly on language rather than mathematics. When reviewing
 documents for me, state only the outstanding issues, not what already checks out.
+
+
+## Mock Test 1 page
+
+`mock01/index.html` is built from `src/m1-body.py` (writes `m1-body.html`), `src/m1-app.js`,
+`src/assemble-mock01.py` and `src/build-mock01.py`. It shares the Week 2 stylesheet and navigation and the
+Week 3, 5, 6 and 7 style additions. The shared navigation text says "Page" and "End of the paper"
+instead of "Station" and "End of the lesson"; `assemble-mock01.py` makes that change.
+
+The questions and the worked solutions live in `m1-body.py`. Each line of working is written with
+`step(mark, maths, words)`, so the mark labels match the marking scheme. The answer checks are
+written with `ck(...)`; `m1-app.js` marks them, accepting whole numbers, decimals and fractions.
+`src/test-mock01.js` answers every check, drives every extra and looks for overflow at 1440, 768 and 390 px.
+
+The weekly pages do not link to the mock test yet. It is linked from the home page card and from its
+own week switcher.

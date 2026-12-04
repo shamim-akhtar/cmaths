@@ -128,6 +128,27 @@ This lab supports Tutorial 06. It covers what a derivative is, how a limit gives
 | 10 | Exit quiz | Answer six questions chosen from a small bank, and retake with a new set. |
 | 11 | More practice | Answer 15 extra questions at three levels of difficulty in your own time, with hints and full working. |
 
+## Mock Test 1: Vectors and Matrices
+
+https://shamim-akhtar.github.io/cmaths/mock01/
+
+This page has the Mock Test 1 paper (90 minutes, 50 marks) with a worked solution for every question. The working is set out line by line with the M, A and B marks from the marking scheme, a check where one is useful, and a short "Watch out" list of common mistakes. Each solution stays hidden until the student opens it.
+
+Optional extras under each question let students check their final answers and change the numbers to see the working update.
+
+| Page | Content | Extra |
+|---|---|---|
+| 01 | About this paper: instructions, how the marks are given, useful results | |
+| 02 | Question 1: scalar multiples, rearranging, magnitude | Sliders for p and q in pu + qv |
+| 03 | Question 2: vector between points, distance, collinear points | Slider for k with the three ratios |
+| 04 | Question 3: orthogonal vectors | Slider for t with a graph of the dot product |
+| 05 | Question 4: angle between vectors, unit vector | Type any three points |
+| 06 | Question 5: matrix arithmetic and multiplication | Press an entry of AB to see its row and column |
+| 07 | Question 6: 2&times;2 determinant and inverse | Slider for x with a graph of det(M) |
+| 08 | Question 7: 3&times;3 system with the inverse | Find each cofactor, transpose and solve |
+| 09 | Question 8: word problem with a 2&times;2 inverse | Change the order and the totals |
+| 10 | Summary: marks by question and where most marks were lost | |
+
 ## Interactive Features
 
 The labs include interactive activities to help students learn and practise.

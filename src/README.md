@@ -33,6 +33,11 @@ directly. Edit the sources here and rebuild.
 | `assemble-week07.py` | Builds `derivatives-lab.html` in the same way as `assemble-week06.py`. |
 | `build-week07.py` | Turns `derivatives-lab.html` into the Week 7 offline file. |
 | `test-week07.js` | Headless check for the Week 7 Derivatives page. |
+| `m1-body.py` | Mock Test 1 questions and worked solutions. Writes `m1-body.html`. |
+| `m1-app.js` | Mock Test 1 JavaScript: showing the solutions, the answer checks and the extras. |
+| `assemble-mock01.py` | Builds `mock-test-1.html` in the same way as `assemble-week07.py`. |
+| `build-mock01.py` | Turns `mock-test-1.html` into the offline file for `mock01/index.html`. |
+| `test-mock01.js` | Headless check for the Mock Test 1 page. |
 | `extra-practice.py` | The 15 "More practice" questions for each of Weeks 1, 2, 3 and 5. It computes every answer, writes the working, and rewrites the marked block in the four body files and the Week 2 copy of `xp-app.js`. |
 | `xp-app.js` | Marks the More practice answers. Shared by Weeks 1, 2, 3 and 5. |
 | `test-extra-practice.js` | Headless check for the More practice station in any of the four built files. |
@@ -74,6 +79,9 @@ Run from the directory that holds the source files and the `mj` folder:
     python3 build-week06.py        # writes the Week 6 offline file
     python3 assemble-week07.py     # writes derivatives-lab.html
     python3 build-week07.py        # writes the Week 7 offline file
+    python3 m1-body.py             # writes m1-body.html
+    python3 assemble-mock01.py     # writes mock-test-1.html
+    python3 build-mock01.py        # writes the Mock Test 1 offline file
 
 Each build script writes to a timestamped filename. To test Weeks 3, 5, 6 or 7, run
 `node test-week03.js <built file>`, `node test-week05.js <built file>`, `node test-week06.js <built file>` or `node test-week07.js <built file>`; it needs Playwright with Chromium. Copy the result over
