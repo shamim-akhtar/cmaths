@@ -129,7 +129,7 @@ S.append(station(1, 's1', 'About this paper', '90 minutes &middot; 50 marks',
 <p class="pp">If you get something wrong early on and then use it correctly in a later part, you can still get the later method marks.</p>
 </div>
 
-<details class="more"><summary>Useful results</summary>
+<details class="more"><summary>Formula list</summary>
 <div class="tscroll"><table class="dtab fl"><tbody>
 <tr><td>Magnitude</td><td>''' + m(r'|\mathbf{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}') + '''</td></tr>
 <tr><td>Unit vector</td><td>''' + m(r'\hat{\mathbf{a}} = \dfrac{1}{|\mathbf{a}|}\,\mathbf{a}') + '''</td></tr>

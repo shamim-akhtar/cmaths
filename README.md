@@ -138,7 +138,7 @@ Optional extras under each question let students check their final answers and c
 
 | Page | Content | Extra |
 |---|---|---|
-| 01 | About this paper: instructions, how the marks are given, useful results | |
+| 01 | About this paper: instructions, how the marks are given, formula list | |
 | 02 | Question 1: scalar multiples, rearranging, magnitude | Sliders for p and q in pu + qv |
 | 03 | Question 2: vector between points, distance, collinear points | Slider for k with the three ratios |
 | 04 | Question 3: orthogonal vectors | Slider for t with a graph of the dot product |
